@@ -1,0 +1,103 @@
+// SET #2 test: the police station inside (templates/kit/sets/police_station) + warm interior light + the approved cast
+// (MAIN as a city police officer, cap ON the hair). inputProps.view: "eye" | "wide" (or a cam override).
+import React, { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, continueRender, delayRender, getInputProps, staticFile, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { pmrem, skyDome, armTo, fists } from "./Kit";
+import { loadPoliceStation, PoliceStation } from "../../sets/police_station/police_station";
+import { AliveActor } from "../../cast/alive";
+import { LabLight, LAB_TICK } from "../../cast/labchar";
+import { NOINK } from "../../cast/ink";
+import { softDot } from "../../cast/labpaint";
+import { INK } from "../../cast/toon";
+import type { FrontOpts, Rig, ArmSpec, Pen } from "../../cast/toon";
+import { dress } from "../../cast/cast_defs";
+import { castLook, uniformed, CASUAL, CITY_POLICE } from "../../cast/uniforms";
+import { SUIT } from "../../cast/cast_defs";
+
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const CAST_SCALE = 1.25;   // cast ~1.3 m tall: the kit's 2.2 m doors = ~1.7x a character
+
+/** a white coffee mug held out in the screen-left hand at chest height: a big, clear mug (outline, handle, coffee, steam) */
+const mugPose = (g: Rig): ArmSpec => ({ l: [[g.tcx - 1.5 * g.Ta, g.shL[1] + 0.32 * g.HH], [g.tcx - 1.25 * g.Ta - 6 * g.u, g.chin + 0.22 * g.HH]], lf: true });
+const mugDraw = (p: Pen, g: Rig) => {
+  const H = g.handL; if (!H) return; const u = g.u, x = H[0] + 2 * u, y = H[1] - 22 * u, w = 15 * u, h = 20 * u;
+  p.ell(x - w - 5 * u, y + 2 * u, 7 * u, 9 * u, null, 3.4 * u);                                         // handle
+  p.poly([[x - w, y - h], [x + w, y - h], [x + w - 2 * u, y + h], [x - w + 2 * u, y + h]], "#f6f3ec", 3.2 * u);   // white mug body
+  p.poly([[x - w + 1 * u, y - 4 * u], [x + w - 1 * u, y - 4 * u], [x + w - 1.5 * u, y + 4 * u], [x - w + 1.5 * u, y + 4 * u]], "#2f5fa8", 0);   // blue band
+  p.ell(x, y - h, w, 4.5 * u, "#5a3418", 2.4 * u);                                                       // coffee
+  for (const dx of [-6, 5]) p.stroke([[x + dx * u, y - h - 8 * u], [x + (dx + 4) * u, y - h - 18 * u], [x + dx * u, y - h - 28 * u]], 2.2 * u, "rgba(120,110,100,0.55)");   // steam
+  p.dot(H[0] - 2 * u, H[1] - 6 * u, 8 * u, INK);                                                         // the hand round the mug
+};
+/** pointing up-left (toward the board) with the screen-left arm, in front of the body */
+const pointLeft = (g: Rig): ArmSpec => ({ l: [[g.tcx - 1.45 * g.Ta, g.shL[1] - 0.08 * g.HH], [g.tcx - 1.8 * g.Ta - 20 * g.u, g.shL[1] - 0.5 * g.HH]], lf: true });
+/** pointing up and out (toward the cafe sign) with the screen-right arm, in front of the body */
+const pointPose = (g: Rig): ArmSpec => ({ r: [[g.tcx + 1.45 * g.Ta, g.shR[1] - 0.08 * g.HH], [g.tcx + 1.8 * g.Ta + 20 * g.u, g.shR[1] - 0.55 * g.HH]], rf: true });
+
+const useStation = () => {
+  const [res, setRes] = useState<{ sc: PoliceStation } | null>(null);
+  const [h] = useState(() => delayRender("police station set", { timeoutInMilliseconds: 300000 }));
+  useEffect(() => { loadPoliceStation((f) => staticFile(f)).then((sc) => document.fonts.ready.then(() => { setRes({ sc }); continueRender(h); }))
+    .catch((e) => { console.error("set load failed", String(e)); continueRender(h); }); }, [h]);
+  return res;
+};
+
+const Inner: React.FC<{ sc: PoliceStation; view: string }> = ({ sc, view }) => {
+  const { width, height } = useVideoConfig();
+  const { camera, scene, gl } = useThree();
+  const W = useMemo(() => {
+    gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1.0;
+    const env = pmrem(gl), root = new THREE.Group(); scene.add(root); scene.background = new THREE.Color("#e9e2d4");
+    sc.root.traverse((m) => { const s = (m as THREE.Mesh).material as THREE.MeshStandardMaterial; if (s && "envMap" in s && !s.envMap) { s.envMap = env; s.envMapIntensity = 0.35; } });
+    root.add(sc.root);
+    root.add(new THREE.HemisphereLight("#fff4e4", "#a08a70", 1.15)); root.add(new THREE.AmbientLight("#fff6ea", 0.3));
+    const sun = new THREE.DirectionalLight("#fff0dc", 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+    const s2 = sun.shadow.camera; s2.left = -7; s2.right = 7; s2.top = 7; s2.bottom = -7; s2.near = 0.5; s2.far = 40; root.add(sun); root.add(sun.target);
+    const dot = softDot();
+    const mk = (o: Parameters<typeof dress>[1], look: ReturnType<typeof castLook>, seed: number, full?: ReturnType<typeof dress>) => {
+      const lights: LabLight[] = [0, 1, 2].map(() => ({ pos: V(0, 0, 0), col: new THREE.Color(0, 0, 0), range: 4 }));
+      const a = new AliveActor(root, full ?? dress(look, o), lights, seed); a.mat.uniforms.uWrap.value = 0.45; a.mat.uniforms.uSpec.value = 0.05; a.mat.uniforms.uRim.value.set(0.14, 0.12, 0.09);
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.32), new THREE.MeshBasicMaterial({ map: dot, color: "#000000", transparent: true, opacity: 0.45, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+      c.rotation.x = -Math.PI / 2; c.layers.set(NOINK); root.add(c); return { a, c, lights };
+    };
+    const S = sc.spots;
+    const cast: { a: AliveActor; c: THREE.Mesh; lights: LabLight[]; pos: THREE.Vector3; head: THREE.Vector3; opts: FrontOpts }[] = [
+      // MAIN = city police officer (cap ON the hair) beside the front desk, coffee in hand, listening
+      { ...mk({}, castLook("main", "adult"), 7, uniformed("main", "adult", CITY_POLICE)), pos: S.officer, head: V(1, 0, 0.6), opts: { mode: "stand", expr: "neutral", rig: mugPose, extra: mugDraw, xk: "mug" } },
+      // FEMALE (approved brown ponytail, purple tie) reporting something at the desk, talking, turned to the officer
+      { ...mk({ ...CASUAL, hoodie: "#c8553a" }, castLook("female", "adult"), 3), pos: S.visitor, head: V(-1, 0, 0.5), opts: { mode: "stand", expr: "nervous", talk: 2 } },
+      // SECOND = detective in a suit at the WANTED board, pointing up at a poster
+      { ...mk(SUIT, castLook("second", "adult"), 11), pos: S.detective, head: V(-0.5, 0, 1), opts: { mode: "stand", expr: "sly", rig: pointLeft, extra: fists, xk: "point" } },
+    ];
+    return { root, sun, cast };
+  }, [scene, gl, sc]);
+  const cam = camera as THREE.PerspectiveCamera;
+  const ov = (getInputProps() as { cam?: { pos: number[]; look: number[]; fov?: number } }).cam;
+  const C = ov ? { pos: V(ov.pos[0], ov.pos[1], ov.pos[2]), look: V(ov.look[0], ov.look[1], ov.look[2]), fov: ov.fov ?? 40 } : view === "wide" ? sc.views.wide : sc.views.eye;
+  cam.fov = C.fov; cam.aspect = width / height; cam.near = 0.05; cam.far = 900; cam.position.copy(C.pos); cam.lookAt(C.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
+  const sunDir = V(-0.3, 0.85, 0.45).normalize();
+  W.sun.target.position.copy(C.look); W.sun.position.copy(C.look).addScaledVector(sunDir, 15); W.sun.target.updateMatrixWorld();
+  LAB_TICK.n = 1;
+  for (const w of W.cast) {
+    w.a.update(cam, 0.6, { pos: w.pos, heading: w.head, scale: CAST_SCALE, key: sunDir }, w.opts);
+    w.c.position.set(w.pos.x, w.pos.y + 0.012, w.pos.z + 0.02); w.c.scale.setScalar(CAST_SCALE);
+    const p = w.a.base, k = w.lights[0]; k.pos.copy(p).addScaledVector(sunDir, 3).add(V(0, 1, 0)); k.col.set("#fff0dc").multiplyScalar(0.9);
+    const u = w.a.mat.uniforms; u.lc.value.forEach((v: THREE.Vector3, i: number) => v.set(w.lights[i].col.r, w.lights[i].col.g, w.lights[i].col.b));
+    u.lp.value.forEach((v: THREE.Vector3, i: number) => v.copy(w.lights[i].pos)); u.lr.value[0] = 30; u.uAmb.value.set(0.33, 0.31, 0.29); u.uHazeK.value = 0;
+  }
+  return null;
+};
+export const StationTest: React.FC = () => {
+  const r = useStation(); const { width, height } = useVideoConfig();
+  const view = ((getInputProps() as { view?: string }).view ?? "eye");
+  if (!r) return null;
+  return (
+    <AbsoluteFill style={{ background: "#e9e2d4" }}>
+      <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true, stencil: false }} camera={{ fov: 40, near: 0.05, far: 900 }}>
+        <Inner sc={r.sc} view={view} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};

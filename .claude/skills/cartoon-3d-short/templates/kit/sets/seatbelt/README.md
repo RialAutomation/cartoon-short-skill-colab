@@ -1,0 +1,12 @@
+# SEATBELT kit (Seatbelt Short, 2026-11-15) - REALISTIC WORLD pieces
+Source build: videos/Seatbelt/ (Scene.tsx shows every piece in use). Stills: stills/.
+| piece | file | how to use |
+|---|---|---|
+| Realistic car baker | car3.ts `bakeCar(gltf.scene, {length, flip, hide, paintRe, paint, env, zone, deform, fixed, glass})` | Loads any GLB car (meshopt: `loader.setMeshoptDecoder(MeshoptDecoder)`), bakes it to metres, nose +z, ground y=0; repaints the body (paintRe on material+node names), hides logos/plates, `find(/door_lf/)` -> hide a door for a side cutaway, `setCrumple(0..1)` bends real sheet metal. |
+| Tesla Model 3 (red sedan) | library/vehicles/realistic_ccby/sedan_tesla_m3.glb | `bakeCar(t, {length: 4.69, flip: true, hide: /platnomor|interiorlights|chrome_bonnet|back_chrome_light|chrome\.002|chrome002|chrome1_|chrome2_|hub_rf1|hub_rb0/i, roofY: 1.22, paintRe: /(body|bonnet_ok|boot|front_bumper_ok|bodysills)_primary|door_..(_ok)?_primary/, glass: 0.18, zone: p => p.z > 1.15, deform: teslaCrumple, fixed: /hub_|wheels|tire|tyre|suspensi|caliper/i})`. Driver = +x, seat ~(0.37, 0.6, 0.33), wheel ~(0.37, 0.92, 0.6). NEVER use "rim" in `fixed` (matches "primary"). CC BY 4.0: credit Ameer Studio. |
+| BMW M3 E30 (silver) | library/vehicles/realistic_ccby/car_bmw_e30.glb | `bakeCar(b, {length: 4.35, hide: /Logo/i, paintRe: /PAINT/i, zone: p => p.z < -1.3, deform: bmwCrumple})`. CC BY 4.0: credit Martin Trafas. |
+| Front crumple | world.ts `teslaCrumple` / `bmwCrumple` | bonnet folds into a tent ridge + creases, bumper/lights compress, wheels untouched. |
+| Retractor cutaway | retractor.ts `makeRetractor(studioEnv(gl))` | spool + webbing, ratchet, ball sensor + lever, torsion bar (`setTwist`), half-cut pretensioner tube + balls (`setBalls`), canister, sparks/jets/smoke; `parts.X.set(0..1)` = warm gold glow. |
+| Real light/background | assets: meadow_2 / kloofendal HDRIs (CC0) | HDRI dome as background + PMREM env (real trees, real sky). |
+| Camera moves | Scene.tsx shotAt | frame 0 over the car-ahead's trunk looking at the face through the windshield; slow-mo side cutaway (door hidden); fast zoom over the shoulder into the B-pillar -> cut to the cutaway. |
+| Real 3-point belt | world.ts `Belt3D` + `beltHardware` | 3D woven strap through card-anchored points (D-ring -> shoulder -> buckle -> hip -> floor anchor); see videos/Seatbelt/src/Scene.tsx 'the REAL 3-point belt'. |
