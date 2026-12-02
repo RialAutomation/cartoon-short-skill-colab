@@ -20,3 +20,8 @@ who haven't reached this level yet". The professor asks what he does. "Sono diso
 ## Stills / render
 - Stills: `node scripts/stills.mjs out/x_ 0,300,600` (from this folder). Contact sheet: `python3 scripts/sheet.py`.
 - Final render: Google Colab (repo-root `colab.json` points here).
+
+## Final render (2026-12-02)
+- RunPod RTX 4090 pod (env NVIDIA_DRIVER_CAPABILITIES=all), `.claude/skills/cartoon-3d-short/colab/render_runpod.sh`,
+  CONC=8, scale 1.5 -> 1080x1920, 2178 frames in 377 s (~1.3 frames/s per chunk), voice muxed. File downloaded by the user.
+- CapCut sound-effects list: `SFX_CAPCUT.md`.
