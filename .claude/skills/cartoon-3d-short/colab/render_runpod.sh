@@ -5,6 +5,7 @@
 # into /workspace/renders/<title>/ (run it again after a disconnect: finished chunks are kept), joins them, adds the voice.
 # RunPod: create the pod with the environment variable NVIDIA_DRIVER_CAPABILITIES=all, or Chrome cannot use the GPU.
 set -euo pipefail
+trap 'echo; echo "ERRORE alla riga $LINENO (comando: $BASH_COMMAND): manda uno screenshot a Claude"' ERR
 REPO_URL=${REPO_URL:-https://github.com/RialAutomation/cartoon-short-skill-colab}
 BRANCH=${BRANCH:-}; TEST=${TEST:-0}; WORK=${WORK:-/workspace}
 say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
@@ -30,7 +31,7 @@ if [ -d repo/.git ]; then git -C repo fetch -q --depth 1 origin '+refs/heads/*:r
 has_cfg() { git -C repo cat-file -e "origin/$1:colab.json" 2>/dev/null; }
 BRANCH=$(echo "$BRANCH" | tr ' ' '-')
 if [ -z "$BRANCH" ] || ! has_cfg "$BRANCH"; then
-  BRANCH=$(git -C repo for-each-ref --sort=-committerdate --format='%(refname:lstrip=3)' refs/remotes/origin | while read -r b; do [ "$b" != HEAD ] && has_cfg "$b" && echo "$b" && break; done)
+  BRANCH=$(git -C repo for-each-ref --sort=-committerdate --format='%(refname:lstrip=3)' refs/remotes/origin | while read -r b; do [ "$b" != HEAD ] && has_cfg "$b" && echo "$b" && break; done || true)
   [ -n "$BRANCH" ] || { echo "Nessun ramo ha colab.json: chiedi a Claude di preparare il video"; exit 1; }
 fi
 git -C repo checkout -q -B "$BRANCH" "origin/$BRANCH"; echo "Ramo: $BRANCH"
@@ -61,12 +62,13 @@ for mode in angle-egl angle egl; do
   printf '  %-10s -> %s\n' "$mode" "${R:-errore}"
   if echo "$R" | grep -qiE 'nvidia|tesla|geforce|rtx|quadro|a100|h100|l4|l40|a10|a40' && ! echo "$R" | grep -qi swiftshader; then GL=$mode; break; fi
 done
-[ "$GL" = swangle ] && echo "ATTENZIONE: la GPU non viene usata, render col processore (piu' lento)" || echo "OK: uso la GPU con gl=$GL"
+if [ "$GL" = swangle ]; then echo "ATTENZIONE: la GPU non viene usata, render col processore (piu' lento)"; else echo "OK: uso la GPU con gl=$GL"; fi
 
 say "5/6 Render"
 # real CPUs of this container (RunPod shows the whole host in nproc, e.g. 96): cgroup quota, capped at 8 Chrome tabs
 cpus() { local q p n; n=$(nproc); if [ -r /sys/fs/cgroup/cpu.max ] && read -r q p < /sys/fs/cgroup/cpu.max && [ "$q" != max ]; then n=$(( (q + p - 1) / p )); fi; [ "$n" -gt 8 ] && n=8; [ "$n" -lt 1 ] && n=1; echo "$n"; }
-OUT="$WORK/renders/$TITLE$([ "$TEST" = 1 ] && echo _TEST)"; mkdir -p "$OUT/chunks"
+SUF=""; if [ "$TEST" = 1 ]; then SUF=_TEST; fi   # (a failing [ ] inside $(...) would stop the script under set -e)
+OUT="$WORK/renders/$TITLE$SUF"; mkdir -p "$OUT/chunks"
 export PROJECT ENTRY="$(cfg entry src/index.ts)" COMP="$(cfg composition)" OUTDIR="$OUT/chunks" PROPS="$(cfg inputProps '{}')" \
        SCALE="$(cfg scale 0.6666666666666666)" GL CHUNK="$(cfg chunk 240)" CONC="${CONC:-$(cpus)}"
 if [ "$TEST" = 1 ]; then export MAXFRAMES=${MAXFRAMES:-90}; fi
