@@ -65,7 +65,7 @@ done
 
 say "5/6 Render"
 # real CPUs of this container (RunPod shows the whole host in nproc, e.g. 96): cgroup quota, capped at 8 Chrome tabs
-cpus() { local q p n; n=$(nproc); if read -r q p < /sys/fs/cgroup/cpu.max 2>/dev/null && [ "$q" != max ]; then n=$(( (q + p - 1) / p )); fi; [ "$n" -gt 8 ] && n=8; [ "$n" -lt 1 ] && n=1; echo "$n"; }
+cpus() { local q p n; n=$(nproc); if [ -r /sys/fs/cgroup/cpu.max ] && read -r q p < /sys/fs/cgroup/cpu.max && [ "$q" != max ]; then n=$(( (q + p - 1) / p )); fi; [ "$n" -gt 8 ] && n=8; [ "$n" -lt 1 ] && n=1; echo "$n"; }
 OUT="$WORK/renders/$TITLE$([ "$TEST" = 1 ] && echo _TEST)"; mkdir -p "$OUT/chunks"
 export PROJECT ENTRY="$(cfg entry src/index.ts)" COMP="$(cfg composition)" OUTDIR="$OUT/chunks" PROPS="$(cfg inputProps '{}')" \
        SCALE="$(cfg scale 0.6666666666666666)" GL CHUNK="$(cfg chunk 240)" CONC="${CONC:-$(cpus)}"
