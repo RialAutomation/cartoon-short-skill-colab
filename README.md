@@ -21,7 +21,8 @@ All of it works in a web browser, even on an iPad. You don't install anything.
 4. Claude Code builds the world, the characters and the camera, then sends you still frames to check.
 5. **Check every frame yourself.** You'll catch floating props, cut-off heads and people standing still. Tell it what's wrong, all in one message.
 6. **Every time you catch a new mistake, have it added to `rules/BUILD_DOS_AND_DONTS.md`.** That way it never happens again. The AI doesn't remember anything between sessions; this file is its memory.
-7. Download the finished video and add captions, music and sound effects in your editor.
+7. **Final render on your Google Colab GPU:** open `.claude/skills/cartoon-3d-short/colab/cartoon_render_colab.ipynb` in Colab, pick the T4 GPU runtime, put the branch Claude gives you in BRANCH and tap Runtime > Run all. The MP4 lands in Google Drive `cartoon_renders/`.
+8. Download the finished video and add captions, music and sound effects in your editor.
 
 ## What's inside
 | Path | What it is |

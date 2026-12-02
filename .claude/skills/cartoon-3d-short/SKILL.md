@@ -201,6 +201,26 @@ Permanent rules above win.
     - Fix anything it finds, then run a deep Opus audit.
 11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
 
+## Final render on the user's Google Colab GPU (user rule 2026-12-02: DEFAULT)
+The full-length final render runs on the user's Google Colab GPU, NOT in the cloud box. Claude still builds the scene,
+renders the low-res test clips and the QC stills here (they are light), and gets the stills approved first.
+When the build is approved:
+1. Write `colab.json` at the repo root (`project` is the folder with package.json, relative to the repo root; `audio`
+   is the voice-over file, relative to the repo root, committed to the repo):
+   `{"title": "<VideoTitle>", "project": ".", "entry": "src/index.ts", "composition": "<CompositionId>",
+     "inputProps": {"post": {"dpr": 0.6666666666666666}}, "scale": 0.6666666666666666, "audio": "<path/voice.wav>", "chunk": 240}`
+   Everything the composition needs must be committed (code, textures, voice, package-lock.json); nothing may point to
+   files outside the repo.
+2. Commit + push, then tell the user in plain words: open `.claude/skills/cartoon-3d-short/colab/cartoon_render_colab.ipynb` in Colab (colab.research.google.com > GitHub tab, or File > Upload notebook) (GPU T4 runtime),
+   put the branch name in BRANCH, Runtime > Run all. The MP4 lands in Google Drive `cartoon_renders/<Title>/`.
+   Suggest TEST_ONLY first on a new kind of scene (3 s, shows whether the GPU is used and how fast it is).
+3. The notebook picks the GPU itself (it probes `angle-egl`, `angle`, `egl` and falls back to CPU `swangle`), renders
+   resumable 240-frame chunks straight to Drive (a Colab disconnect loses at most one chunk: Run all again resumes), joins them
+   (re-encoded once) and muxes the voice-over. Its render script is `colab/render_colab.mjs` (also embedded in the notebook;
+   regenerate the notebook if you change it).
+4. If the user pastes an error from Colab, fix it in the repo, push, and have them Run all again.
+Only render the full video here when the user asks for that explicitly; then the cloud-box settings below apply.
+
 ## Render settings (default for every video; chosen on the blimp short, 2026-11-03)
 Same look as the supersampled 1080 render (user compared stills side by side and saw no difference): every shadow,
 glow/bloom, ink line, lens blur and grade stays exactly as configured; only the pixel count changes.
