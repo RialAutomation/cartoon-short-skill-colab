@@ -4,7 +4,7 @@
   "entry": "src/index.ts",
   "composition": "MarcoGenio",
   "inputProps": {},
-  "scale": 1,
+  "scale": 1.5,
   "audio": "videos/Marco_Genio/audio/voice/voice.wav",
   "chunk": 240
 }
