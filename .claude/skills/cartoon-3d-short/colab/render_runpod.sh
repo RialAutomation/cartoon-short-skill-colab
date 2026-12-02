@@ -77,7 +77,7 @@ if [ "$TEST" = 1 ]; then export MAXFRAMES=${MAXFRAMES:-90}; fi
 say "6/6 Unisco i pezzi + la voce"
 ls "$OUT"/chunks/chunk_[0-9][0-9][0-9].mp4 | sed "s/.*/file '&'/" > "$OUT/chunks/list.txt"
 ffmpeg -loglevel error -y -f concat -safe 0 -i "$OUT/chunks/list.txt" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -r "$(cat "$OUT/chunks/fps.txt")" "$OUT/video_only.mp4"
-FINAL="$OUT/${TITLE}_final.mp4"
+FINAL="$OUT/${TITLE}${SUF}_final.mp4"
 if [ -n "$AUDIO" ] && [ -f "$WORK/repo/$AUDIO" ]; then
   ffmpeg -loglevel error -y -i "$OUT/video_only.mp4" -i "$WORK/repo/$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$FINAL" && rm "$OUT/video_only.mp4"
 else mv "$OUT/video_only.mp4" "$FINAL"; fi
