@@ -1,0 +1,10 @@
+{
+  "title": "Marco_Genio",
+  "project": "videos/Marco_Genio",
+  "entry": "src/index.ts",
+  "composition": "MarcoGenio",
+  "inputProps": {},
+  "scale": 1,
+  "audio": "videos/Marco_Genio/audio/voice/voice.wav",
+  "chunk": 240
+}
