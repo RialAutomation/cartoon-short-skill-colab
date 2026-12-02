@@ -1,0 +1,112 @@
+{
+ "source": "voice.wav = voice_v1.wav + 1.0 s silence at 58.48 + 2.0 s silence at 59.67 (user OK 2026-12-02), phone filter on Mamma's line, tail trimmed to 63.25 -> 66.25 s",
+ "method": "phrase times from silence detection (-40 dB, >=0.35 s; last 5 s at -38 dB, >=0.12 s), matched to the script line by line (speech-to-text models are blocked on this network)",
+ "lines": [
+  {
+   "a": 0.0,
+   "b": 3.03,
+   "t": "Stanotte qualcuno ti ha infilato uno scontrino sotto la porta."
+  },
+  {
+   "a": 3.4,
+   "b": 4.54,
+   "t": "È intestato a tua madre."
+  },
+  {
+   "a": 5.22,
+   "b": 8.49,
+   "t": "Panini al prosciutto per la scuola: milleottocentoquaranta."
+  },
+  {
+   "a": 9.07,
+   "b": 12.35,
+   "t": "\"Hai preso la giacca?\": seimiladuecentododici volte."
+  },
+  {
+   "a": 12.87,
+   "b": 15.81,
+   "t": "Calzini spaiati ritrovati: trecentododici."
+  },
+  {
+   "a": 16.32,
+   "b": 20.21,
+   "t": "Firme sul diario che sapeva false, e non l'ha mai detto a papà: tre."
+  },
+  {
+   "a": 20.95,
+   "b": 22.11,
+   "t": "Poi la carta cambia."
+  },
+  {
+   "a": 22.69,
+   "b": 25.32,
+   "t": "Notti sveglia con la tua febbre: quarantasette."
+  },
+  {
+   "a": 25.84,
+   "b": 27.98,
+   "t": "Recite viste in prima fila: nove."
+  },
+  {
+   "a": 28.51,
+   "b": 31.25,
+   "t": "In una facevi l'albero. Ha applaudito più di tutti."
+  },
+  {
+   "a": 31.72,
+   "b": 36.35,
+   "t": "\"Sto bene, tranquillo\", detto quando non stava bene: quantità non disponibile."
+  },
+  {
+   "a": 36.87,
+   "b": 40.84,
+   "t": "La porta che le hai sbattuto in faccia a quindici anni: perdonata la sera stessa."
+  },
+  {
+   "a": 41.34,
+   "b": 46.01,
+   "t": "Messaggi \"Sei arrivato?\" rimasti senza risposta: duecentoquattordici."
+  },
+  {
+   "a": 46.5,
+   "b": 48.52,
+   "t": "Guardi i prezzi. Non c'è un euro."
+  },
+  {
+   "a": 48.99,
+   "b": 50.09,
+   "t": "Pagato con il sonno."
+  },
+  {
+   "a": 50.49,
+   "b": 53.09,
+   "t": "Pagato con il corso di pittura che non ha mai finito."
+  },
+  {
+   "a": 53.56,
+   "b": 56.16,
+   "t": "Pagato con la vacanza rimandata, ogni estate."
+  },
+  {
+   "a": 56.65,
+   "b": 58.25,
+   "t": "Totale da pagare: zero."
+  },
+  {
+   "a": 59.71,
+   "b": 60.5,
+   "t": "Tranne una cosa."
+  },
+  {
+   "a": 62.85,
+   "b": 63.94,
+   "t": "Hai preso la giacca?",
+   "who": "mamma (higher voice, ~240 Hz)"
+  },
+  {
+   "a": 64.23,
+   "b": 66.19,
+   "t": "E sul tuo scontrino, cosa c'è scritto?"
+  }
+ ]
+}

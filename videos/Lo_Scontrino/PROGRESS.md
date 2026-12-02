@@ -3,3 +3,4 @@
   Waiting for: the user's approval of the look + his voice recording (narrator + Mamma's phone line).
 - 2026-12-02 15:15: voice v1 received (ElevenLabs, 63.4 s, one file). Phrase times in audio/voice/lines_v1.json.
   Open questions to the user: pauses before the twist / phone line, Mamma's line voice.
+- 2026-12-02: voice.wav built (66.25 s): +1 s pause before 'Tranne una cosa', +2 s before Mamma's line (phone filter). Timings audio/voice/lines.json.
