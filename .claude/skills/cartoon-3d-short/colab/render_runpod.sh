@@ -64,9 +64,11 @@ done
 [ "$GL" = swangle ] && echo "ATTENZIONE: la GPU non viene usata, render col processore (piu' lento)" || echo "OK: uso la GPU con gl=$GL"
 
 say "5/6 Render"
+# real CPUs of this container (RunPod shows the whole host in nproc, e.g. 96): cgroup quota, capped at 8 Chrome tabs
+cpus() { local q p n; n=$(nproc); if read -r q p < /sys/fs/cgroup/cpu.max 2>/dev/null && [ "$q" != max ]; then n=$(( (q + p - 1) / p )); fi; [ "$n" -gt 8 ] && n=8; [ "$n" -lt 1 ] && n=1; echo "$n"; }
 OUT="$WORK/renders/$TITLE$([ "$TEST" = 1 ] && echo _TEST)"; mkdir -p "$OUT/chunks"
 export PROJECT ENTRY="$(cfg entry src/index.ts)" COMP="$(cfg composition)" OUTDIR="$OUT/chunks" PROPS="$(cfg inputProps '{}')" \
-       SCALE="$(cfg scale 0.6666666666666666)" GL CHUNK="$(cfg chunk 240)" CONC="${CONC:-$(nproc)}"
+       SCALE="$(cfg scale 0.6666666666666666)" GL CHUNK="$(cfg chunk 240)" CONC="${CONC:-$(cpus)}"
 if [ "$TEST" = 1 ]; then export MAXFRAMES=${MAXFRAMES:-90}; fi
 (cd "$PROJECT" && node "$WORK/repo/.claude/skills/cartoon-3d-short/colab/render_colab.mjs")
 
