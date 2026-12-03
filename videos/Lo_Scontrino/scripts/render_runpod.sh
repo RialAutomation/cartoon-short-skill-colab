@@ -57,9 +57,5 @@ ffmpeg -hide_banner -i "$F" -vf "signalstats,metadata=print:key=lavfi.signalstat
 awk -F= '/YAVG/{v=$2; if (n && (v-p>40 || p-v>40)) printf "   frame %d: %.0f -> %.0f\n", n, p, v; p=v; n++}' out/yavg.txt
 echo "DONE: $F"
 
-echo "== 7 sound effects + soft piano (downloaded from Mixkit, free licence) and the final mix"
-python3 -c "import numpy" 2>/dev/null || pip install -q numpy 2>/dev/null || $SUDO apt-get install -y -qq python3-numpy
-python3 scripts/get_sounds.py || echo "   (sound download had a problem, mixing with what is there)"
-python3 scripts/mix_audio.py
-echo "DONE: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4  (with effects + music)"
-echo "      out/Lo_Scontrino_Ep1_1440x2560.mp4      (voice only)"
+echo "== 7 effects (-12 dB) + soft piano"
+bash scripts/add_sounds.sh || echo "   (sounds step failed: run  bash videos/Lo_Scontrino/scripts/add_sounds.sh  again)"

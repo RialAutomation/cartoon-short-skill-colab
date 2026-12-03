@@ -7,7 +7,7 @@ picks the title that best matches the keywords below, downloads it, checks it is
 and logs it in audio/sfx/LICENSES.csv. Files that already exist are kept (drop your own file in to override one).
 A cue it cannot find is simply left out of the mix (mix_audio.py lists it as MISSING).
 """
-import csv, html, json, os, re, subprocess, sys, time, urllib.request
+import csv, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
@@ -16,6 +16,20 @@ os.makedirs(SFX, exist_ok=True); os.makedirs(MUS, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9"}
 LICENSE = "Mixkit Free License (https://mixkit.co/license/)"
+WM_UA = {"User-Agent": "LoScontrinoSoundFetcher/1.0 (one-off video sound mix; python urllib)"}
+OK_LIC = re.compile(r"^(cc0|cc-zero|public domain|pd|cc by \d|cc-by-\d|cc by-\d|cc-by \d)", re.I)
+# what to type into Wikimedia Commons search when Mixkit has nothing (all real recordings, CC0 / public domain / CC BY)
+Q = {"paper_slide": "paper sliding", "house_night": "room tone", "print_1": "receipt printer", "whoosh_in": "whoosh",
+     "knife_spread": "knife scraping", "paper_bag": "paper bag", "birds_day": "birds singing morning", "jacket": "clothes rustling",
+     "sock_toss": "cloth drop", "print_2": "receipt printer", "book_slide": "book on table", "newspaper": "newspaper page turning",
+     "book_close": "book closing", "whoosh_out": "whoosh", "clock_night": "clock ticking", "cloth_water": "water dripping",
+     "crowd_hall": "crowd murmur", "applause": "applause", "fridge_night": "refrigerator hum", "spoon_cup": "spoon stirring cup",
+     "door_slam": "door slam", "knock_soft": "knocking on door", "door_creak": "door creak", "msg_sent": "notification sound",
+     "phone_pick": "phone pick up", "print_3": "receipt printer", "sleep_breath": "breathing sleeping", "brush_jar": "brush water glass",
+     "marker": "marker writing", "print_total": "receipt printer", "print_long": "printer printing", "jacket_hook": "coat rustling",
+     "phone_vibrate": "phone vibrating", "counter_click": "mechanical counter click"}
+MUSIC_Q = ["Gymnopedie piano", "Satie Gymnopedie", "Chopin Nocturne piano", "Clair de lune piano"]
+credits = []
 BAD = {"cartoon", "funny", "comic", "game", "arcade", "laser", "sci", "fi", "horror", "scream", "alarm", "explosion", "magic",
        "monster", "robot", "glitch", "retro", "8", "bit", "zombie", "ghost", "evil", "scary", "siren", "gun", "punch", "fail"}
 
@@ -145,6 +159,55 @@ def fetch(dest_stem, cands, lo, hi, used):
     return None
 
 
+def commons(query, want, lo, hi, used, max_mb):
+    """Search Wikimedia Commons audio files; return the same shape as fetch() or None."""
+    api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": query + " filetype:audio",
+        "gsrnamespace": 6, "gsrlimit": 25, "prop": "imageinfo", "iiprop": "url|size|extmetadata"})
+    try:
+        req = urllib.request.Request(api, headers=WM_UA)
+        res = json.load(urllib.request.urlopen(req, timeout=30)).get("query", {}).get("pages", {})
+    except Exception as e:
+        print(f"   (Commons search failed: {e})")
+        return None
+    w, picks = words(want + " " + query), []
+    for pg in sorted(res.values(), key=lambda p: p.get("index", 99)):
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata", {})
+        lic = meta.get("LicenseShortName", {}).get("value", "")
+        if not OK_LIC.match(lic.strip()) or re.search(r"\b(sa|nc|nd)\b", lic, re.I):
+            continue
+        if ii.get("size", 0) > max_mb * 1e6 or ii.get("url", "") in used:
+            continue
+        tw = words(pg.get("title", ""))
+        sc = 3 * len(tw & w) - 4 * len(tw & BAD)
+        if sc > 0:
+            artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()
+            picks.append((sc, pg["title"], ii["url"], lic, artist, ii.get("descriptionurl", "")))
+    picks.sort(key=lambda x: -x[0])
+    return picks
+
+
+def fetch_commons(dest_stem, picks, lo, hi, used):
+    for sc, title, u, lic, artist, page_url in (picks or [])[:5]:
+        dest = dest_stem + os.path.splitext(u)[1].lower()
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(u, headers=WM_UA), timeout=60).read()
+        except Exception as e:
+            print(f"   download failed: {u} ({e})")
+            continue
+        open(dest, "wb").write(data)
+        d = dur(dest)
+        if lo <= d <= hi:
+            used.add(u)
+            if not lic.lower().startswith(("cc0", "public", "pd")):
+                credits.append(f"{title.replace('File:', '')} by {artist or 'unknown'} ({lic}) {page_url}")
+            return dest, title, u, d, f"{lic} (Wikimedia Commons) {page_url}"
+        print(f"   skipped '{title}' ({d:.1f} s, wanted {lo}-{hi} s)")
+        os.remove(dest)
+    return None
+
+
 def have(stem):
     return next((stem + e for e in (".mp3", ".wav", ".ogg", ".m4a") if os.path.exists(stem + e)), None)
 
@@ -167,10 +230,15 @@ for c in cues:
         if len(best(cands, want, used)) >= 3:
             break
     hi = 30 if c["kind"] == "hit" else 240
-    got = fetch(os.path.join(SFX, cid), best(cands, want, used), 0.15, hi, used)
+    got = fetch(os.path.join(SFX, cid), [x for x in best(cands, want, used) if x[0] >= 3], 0.15, hi, used)
+    lic = LICENSE
+    if not got:
+        got = fetch_commons(os.path.join(SFX, cid), commons(Q[cid], want, 0.15, hi, used, 25), 0.15, hi, used)
+        if got:
+            got, lic = got[:4], got[4]
     if got:
         dest, title, u, d = got
-        rows[cid] = {"id": cid, "file": os.path.basename(dest), "source_url": u, "license": LICENSE, "title": title}
+        rows[cid] = {"id": cid, "file": os.path.basename(dest), "source_url": u, "license": lic, "title": title}
         print(f"ok   {cid}: '{title}' ({d:.1f} s)")
     else:
         missing.append(cid)
@@ -183,10 +251,16 @@ else:
     for p in MUSIC_PAGES:
         cands += items(page(p))
     cands = [(t, u) for t, u in cands if "vocal" not in t.lower() and "voice" not in t.lower()]
-    got = fetch(os.path.join(MUS, "music"), best(cands, MUSIC_WORDS, set()), 60, 600, set())
+    got = fetch(os.path.join(MUS, "music"), [x for x in best(cands, MUSIC_WORDS, set()) if x[0] >= 3], 60, 900, set())
+    lic = LICENSE
+    for q in ([] if got else MUSIC_Q):
+        got = fetch_commons(os.path.join(MUS, "music"), commons(q, "piano gymnopedie nocturne", 60, 900, set(), 60), 60, 900, set())
+        if got:
+            got, lic = got[:4], got[4]
+            break
     if got:
         dest, title, u, d = got
-        rows["music"] = {"id": "music", "file": "music/" + os.path.basename(dest), "source_url": u, "license": LICENSE, "title": title}
+        rows["music"] = {"id": "music", "file": "music/" + os.path.basename(dest), "source_url": u, "license": lic, "title": title}
         print(f"ok   music: '{title}' ({d:.0f} s)")
     else:
         missing.append("music")
@@ -197,4 +271,6 @@ with open(lic_path, "w", newline="") as f:
     wr.writeheader()
     for r in rows.values():
         wr.writerow({k: r.get(k, "") for k in wr.fieldnames})
+os.makedirs("out", exist_ok=True)
+open("out/CREDITS.txt", "w").write(("Sounds/music under CC BY (put these lines in the video description):\n" + "\n".join(credits) + "\n") if credits else "")
 print(f"\nsounds found: {len(cues) + 1 - len(missing)}/{len(cues) + 1}" + (f"   missing: {', '.join(missing)}" if missing else ""))
