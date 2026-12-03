@@ -154,7 +154,7 @@ export const buildCar = (M: Models, tm: "night" | "day" = "night"): Car => {
   const walk = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 40), std("#ffffff", { map: pv, roughness: 0.85 })); walk.rotation.x = -Math.PI / 2; walk.position.set(CX - 2.6, 0.14, 0); walk.receiveShadow = true; root.add(walk);
   const kerb = rbox(0.18, 0.15, 40, std("#a8a296", { roughness: 0.8 }), 0.03); kerb.position.set(CX - 1.42, 0.075, 0); root.add(kerb);
   // road markings (dashed centre line), soft
-  for (let i = -8; i < 8; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.4), std("#d8d2c0", { roughness: 0.9 })); d.rotation.x = -Math.PI / 2; d.position.set(CX + 2.4, 0.004, i * 3); root.add(d); }
+  for (let i = -8; i < 8; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.4), std("#d8d2c0", { roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); d.rotation.x = -Math.PI / 2; d.position.set(CX + 2.4, 0.02, i * 3); root.add(d); }
   // your house: brick front, a lit window upstairs (your room), the front door with a warm lamp, a low garden wall + hedge
   const bt = brick().clone(); bt.needsUpdate = true; bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(3, 2.5);
   const house = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6, 9), std("#ffffff", { map: bt, roughness: 0.9 })); house.position.set(CX - 6.2, 3, -1.5); house.receiveShadow = true; root.add(house);

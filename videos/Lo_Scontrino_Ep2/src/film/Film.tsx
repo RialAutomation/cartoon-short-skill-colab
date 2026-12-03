@@ -342,12 +342,12 @@ const SHOTS: Shot[] = [
   { id: "s3_compiti", t0: 5.6, t1: 8.4, make: (M) => {
     const w = new World("day", V(-0.6, 0.7, 0.3)), cl = buildClassroom(M, false); w.root.add(cl.root);
     const you = w.act(YOU_KID, 9, KIDS), fra = w.act(FRA_KID, 12, KIDS), D = cl.desk, top = cl.deskTop;
-    const nbHis = notebook("his", 0.3, 0.21), nbYou = notebook("you", 0.3, 0.21); w.root.add(nbHis, nbYou); nbYou.position.set(D.x - 0.3, top + 0.004, D.z + 0.1); nbYou.rotation.y = 0.1;
+    const nbHis = notebook("his", 0.3, 0.21), nbYou = notebook("you", 0.3, 0.21); w.root.add(nbHis, nbYou); nbYou.position.set(D.x - 0.3, top + 0.008, D.z + 0.1); nbYou.rotation.y = 0.1;
     const seat = seatOf(cl.deskTop - 0.02 - 0.2, KIDS);
     const K = [ck(5.6, V(D.x - 0.25, 1.25, D.z - 1.6), V(D.x, 0.75, D.z + 0.3), 50), ck(8.4, V(D.x + 0.1, 1.15, D.z - 1.25), V(D.x, 0.72, D.z + 0.3), 50)];
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
-      const slide = ss(6.0, 6.6, t); nbHis.position.set(lerp(D.x + 0.3, D.x - 0.02, slide), top + 0.004, D.z + 0.08); nbHis.rotation.y = -0.15 * (1 - slide);
+      const slide = ss(6.0, 6.6, t); nbHis.position.set(lerp(D.x + 0.3, D.x - 0.02, slide), top + 0.008, D.z + 0.08); nbHis.rotation.y = -0.15 * (1 - slide);
       const b = beatOf(t, 6.6, 0.3), wr = t > 6.7 ? (b % 2 ? 0.04 : -0.03) : 0;
       fra.go(t, { pos: cl.seatR.clone(), heading: V(-0.4, 0, -1), o: { mode: "sit", seat, expr: t < 6.0 ? "sly" : t < 7.2 ? "smile" : "smile_closed", xk: "" },
         reach: t < 6.7 ? [{ side: "r", pt: nbHis.position.clone().add(V(0.08, 0.02, 0)) }] : t > 7.4 ? [{ side: "l", pt: you.hand("r").clone() }] : undefined });
@@ -519,7 +519,7 @@ const SHOTS: Shot[] = [
     const w = new World("day", V(-0.6, 0.7, 0.3)), cl = buildClassroom(M, true); w.root.add(cl.root);
     const you = w.act(YOU_TEEN, 7, TEEN), fra = w.act(FRA_TEEN, 12, TEEN), D = cl.desk, top = cl.deskTop;
     const tYou = notebook("t7", 0.24, 0.32, "7"), tHis = notebook("t4", 0.24, 0.32, "4"); w.root.add(tYou, tHis);
-    tYou.position.set(D.x - 0.28, top + 0.004, D.z + 0.05); tYou.rotation.y = Math.PI + 0.08; tHis.position.set(D.x + 0.28, top + 0.004, D.z + 0.05); tHis.rotation.y = Math.PI - 0.1;
+    tYou.position.set(D.x - 0.28, top + 0.008, D.z + 0.05); tYou.rotation.y = Math.PI + 0.08; tHis.position.set(D.x + 0.28, top + 0.008, D.z + 0.05); tHis.rotation.y = Math.PI - 0.1;
     const seat = seatOf(cl.deskTop - 0.02 - 0.25, TEEN);
     const K = [ck(54.0, tHis.position.clone().add(V(-0.05, 0.42, -0.3)), tHis.position.clone().add(V(-0.06, 0, 0)), 42), ck(55.4, tHis.position.clone().add(V(-0.02, 0.36, -0.26)), tHis.position.clone(), 42),
       ck(56.0, V(D.x, 1.35, D.z - 1.7), V(D.x, 0.95, D.z + 0.4), 50), ck(57.1, V(D.x + 0.05, 1.3, D.z - 1.55), V(D.x, 0.95, D.z + 0.4), 50)];

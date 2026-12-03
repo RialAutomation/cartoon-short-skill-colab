@@ -57,7 +57,7 @@ export const buildClassroom = (M: Models, older = false): Classroom => {
   const sun = new THREE.PointLight("#fff0d8", 2.0, 9, 1.2); sun.position.set(X0 + 0.6, 2.4, 3.6); root.add(sun);
   // chalkboard + wooden frame + chalk tray, the teacher's desk, a map of Italy, a clock
   const boardTex = chalk(older);
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.2), std("#ffffff", { map: boardTex, roughness: 0.9 })); board.position.set(CLX + 0.3, 1.65, 0.03); root.add(board);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.2), std("#ffffff", { map: boardTex, roughness: 0.9 })); board.position.set(CLX + 0.3, 1.65, 0.045); root.add(board);
   root.add(at(rbox(2.96, 1.36, 0.03, std("#8a5a34"), 0.01), CLX + 0.3, 1.65, 0.012)); root.add(at(rbox(2.9, 0.04, 0.1, std("#8a5a34"), 0.01), CLX + 0.3, 1.02, 0.06));
   const tdesk = rbox(1.4, 0.06, 0.7, std("#9a6a3c", { roughness: 0.6 }), 0.02); tdesk.position.set(CLX + 1.4, 0.78, 1.0); root.add(tdesk);
   root.add(at(rbox(1.36, 0.7, 0.04, std("#86592f"), 0.01), CLX + 1.4, 0.4, 1.32));
@@ -98,14 +98,14 @@ export const pizzaBox = (left = 1) => {
   const g = new THREE.Group(), card = std("#d8b07a", { roughness: 0.9 }), S = 0.42;
   const base = rbox(S, 0.03, S, card, 0.006); base.position.y = 0.015; g.add(base);
   const grease = tex("ls2_grease", 256, 256, (c, r) => { c.fillStyle = "#e0bc88"; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(170,110,50,${0.15 + r() * 0.15})`; c.beginPath(); c.arc(128 + (r() - 0.5) * 150, 128 + (r() - 0.5) * 150, 10 + r() * 22, 0, 7); c.fill(); } });
-  const inside = new THREE.Mesh(new THREE.PlaneGeometry(S - 0.02, S - 0.02), std("#ffffff", { map: grease, roughness: 0.9 })); inside.rotation.x = -Math.PI / 2; inside.position.y = 0.031; g.add(inside);
+  const inside = new THREE.Mesh(new THREE.PlaneGeometry(S - 0.02, S - 0.02), std("#ffffff", { map: grease, roughness: 0.9 })); inside.rotation.x = -Math.PI / 2; inside.position.y = 0.036; g.add(inside);
   const lid = rbox(S, 0.012, S, card, 0.004); lid.position.set(0, 0.03 + S / 2, -S / 2 - 0.01); lid.rotation.x = -1.35; lid.position.set(0, 0.2, -S / 2 - 0.02); g.add(lid);
   const top = tex("ls2_pizza", 256, 256, (c, r) => { c.fillStyle = "#c8452c"; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(250,236,190,${0.6 + r() * 0.4})`; c.beginPath(); c.ellipse(r() * 256, r() * 256, 14 + r() * 12, 9 + r() * 8, r() * 3, 0, 7); c.fill(); }
     for (let i = 0; i < 6; i++) { c.fillStyle = "#3e7a34"; c.beginPath(); c.ellipse(r() * 256, r() * 256, 10, 5, r() * 3, 0, 7); c.fill(); } });
   const slices: THREE.Mesh[] = [];
   for (let k = 0; k < left; k++) {
     const a0 = k * Math.PI / 4 + 0.03, geo = new THREE.CylinderGeometry(0.18, 0.18, 0.018, 12, 1, false, a0, Math.PI / 4 - 0.06);
-    const sl = new THREE.Mesh(geo, [std("#d8a050", { roughness: 0.8 }), std("#ffffff", { map: top, roughness: 0.7 }), std("#d8a050")]); sl.position.set(0, 0.042, 0.02); sl.castShadow = true; g.add(sl); slices.push(sl);
+    const sl = new THREE.Mesh(geo, [std("#d8a050", { roughness: 0.8 }), std("#ffffff", { map: top, roughness: 0.7 }), std("#d8a050")]); sl.position.set(0, 0.047, 0.02); sl.castShadow = true; g.add(sl); slices.push(sl);
     const crust = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.014, 6, 10, Math.PI / 4 - 0.06), std("#d89a48", { roughness: 0.8 })); crust.rotation.x = -Math.PI / 2; crust.rotation.z = -a0 - (Math.PI / 4 - 0.06) + Math.PI / 2; crust.position.set(0, 0.052, 0.02); sl.add(crust); crust.position.set(0, 0.01, 0);
   }
   shadowAll(g);
