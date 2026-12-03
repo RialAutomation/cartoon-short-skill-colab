@@ -8,10 +8,10 @@ SUDO=""; [ "$(id -u)" != "0" ] && SUDO="sudo"
 echo "== 1/6 system packages (ffmpeg, fonts for the receipt text, browser libraries)"
 export DEBIAN_FRONTEND=noninteractive
 $SUDO apt-get update -qq
-$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg fonts-dejavu-core \
+$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy fonts-dejavu-core \
   libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 \
   libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libegl1 libgles2 >/dev/null 2>&1 || \
-$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg fonts-dejavu-core \
+$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy fonts-dejavu-core \
   libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 libxrandr2 libxkbcommon0 \
   libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libegl1 libgles2
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]; then
@@ -44,8 +44,9 @@ CONC=${CONCURRENCY:-$([ "$GL_OK" = swangle ] && nproc | awk '{print ($1>16)?16:$
 echo "== 5/6 render 1988 frames at 1440x2560 (concurrency $CONC)"
 GL=$GL_OK CONCURRENCY=$CONC node scripts/render.mjs out/Lo_Scontrino_video.mp4
 
-echo "== 6/6 add the voice + checks"
-ffmpeg -y -loglevel error -i out/Lo_Scontrino_video.mp4 -i audio/voice/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 \
+echo "== 6/6 add the voice (levelled: no clipping) + checks"
+python3 scripts/master_audio.py audio/voice/voice.wav out/voice_master.wav
+ffmpeg -y -loglevel error -i out/Lo_Scontrino_video.mp4 -i out/voice_master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 \
   -shortest -movflags +faststart out/Lo_Scontrino_Ep1_1440x2560.mp4
 F=out/Lo_Scontrino_Ep1_1440x2560.mp4
 ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 "$F"

@@ -322,5 +322,10 @@ The user should never have to point these out again. Any one of them = fix befor
 - (GTA6 Wait final 2026-11-19) DAY/NIGHT STROBE: the window flipping day <-> night several times a second. The sky changes once or fades slowly; lamp off in daylight.
 - (GTA6 Wait final) ONE-FRAME POSE POPS: a card tipped flat sideways for 1-3 frames. Every move has a start, middle and end.
 - (GTA6 Wait final) REPEATS OF FIXED ITEMS: tube beard, tears, controller buttons facing the camera all came back after the fix prompt. Check every item of the last fix list against the final before pushing.
+- (Lo scontrino final 2026-12-03) VOICE TOO LOUD + CLIPPING: the voice went into the MP4 with peaks at -0.5 dBFS on almost every
+  line, so the AAC encoding pushed it over and it crackled. Always run the voice (and any mix) through a leveller first:
+  about -20 LUFS, gentle 2:1 compressor, limiter, true peak <= -2 dBTP measured on the WAV before muxing.
+- (Lo scontrino final 2026-12-03) A FINAL WITH NO SOUND EFFECTS: the sound-download step failed quietly and only the voice
+  video came out. The final step must print how many sounds were found and stop with a clear error if the mix failed.
 - BEFORE PUSHING STILLS: go through this whole NEVER SEND AGAIN list still by still and write in QC_NOTES.md, per still,
   "hands / body / facing / props / text / framing: OK" or what you fixed. A still that fails any line is not sent.

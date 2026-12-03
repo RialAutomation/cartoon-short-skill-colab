@@ -15,7 +15,7 @@ Levels (user rule 2026-12-03: effects at -12 dB)
   hit effects   peak -12 dB under the voice peak    (SFX_DB=-12 to change)
   bed effects   another 12 dB lower (room tone, birds, clock, fridge ...)
   music         about 18 dB under the voice, 4 dB lower again while the voice speaks
-  whole mix     then lifted together to -14 LUFS, true peak -1 dB (the balance above does not change)
+  whole mix     then set to -20 LUFS, true peak -2 dB, gentle compressor + limiter (user: voice was too loud and clipped)
 
 Writes
   out/mix.wav, out/Lo_Scontrino_Ep1_1440x2560_mix.mp4 and out/mix_report.txt
@@ -144,20 +144,12 @@ os.makedirs("out", exist_ok=True)
 tmp = "out/mix_pre.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", tmp],
                input=mix.astype(np.float32).tobytes(), check=True)
-# two-pass loudnorm to -14 LUFS / -1 dBTP, linear so the balance stays the same
-r = subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1:LRA=20:print_format=json", "-f", "null", "-"],
-                   capture_output=True, text=True).stderr
-j = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
-af = (f"loudnorm=I=-14:TP=-1:LRA=20:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
-      f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", af, "-ar", str(SR), "-c:a", "pcm_s24le", "out/mix.wav"], check=True)
+# final level: same leveller as the voice-only video (no clipping, -20 LUFS, true peak -2 dB)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from master_audio import master
+(_, _), (I, P) = master(tmp, "out/mix.wav", float(os.environ.get("LUFS", "-20")), -2.0)
 os.remove(tmp)
-r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "out/mix.wav", "-af", "ebur128=peak=true", "-f", "null", "-"],
-                   capture_output=True, text=True).stderr
-summ = r[r.rindex("Summary:"):]
-I = [l for l in summ.splitlines() if l.strip().startswith("I:")][0].split()[1]
-P = [l for l in summ.splitlines() if l.strip().startswith("Peak:")][0].split()[1]
-log(f"final mix: {I} LUFS, true peak {P} dBFS  (target -14 LUFS, peak <= -1)")
+log(f"final mix: {I:.1f} LUFS, true peak {P:.1f} dBTP  (target -20 LUFS, peak <= -2)")
 
 if os.path.exists(VIDEO):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", "out/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",

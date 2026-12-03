@@ -245,3 +245,8 @@ DON'T
   controller flying on an arc and landing with a bounce.
 - An ending that is a small wide shot of him standing facing the camera: the stomp-off is a side / three-quarter walk
   across the frame, camera tracking alongside, beard dragging behind him.
+- (2026-12-03) Never mux the raw voice WAV straight into the video. Level it first (scripts like
+  videos/Lo_Scontrino/scripts/master_audio.py): about -20 LUFS, compressor 2:1, limiter, true peak <= -2 dBTP. A voice
+  peaking at -0.5 dBFS clips after AAC and the user hears it as "too loud and crackling".
+- (2026-12-03) The user runs RunPod from a bare terminal, with no assistant on the pod. Give ONE command to paste, with no
+  token for a public repo. The command must download everything itself and print clearly what worked and what is missing.
