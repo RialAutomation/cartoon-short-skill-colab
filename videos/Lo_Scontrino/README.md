@@ -24,8 +24,10 @@ cd .. && SHOT=hook,receipt,giacca,panini node scripts/stills.mjs out/look/full_ 
 - KayKit Furniture Bits 1.0 + Restaurant Bits 1.0 by Kay Lousberg (kaylousberg.com), CC0.
 
 ## Final render (user rule 2026-12-02)
-- The FINAL render runs on **RunPod** (GPU), not in this cloud session. This session builds, checks stills and
-  low-res previews only, then hands over a ready-to-run RunPod render script (`scripts/render_runpod.sh`, added with
-  the full build) and the exact steps.
-- Export size: **1440x2560** (user 2026-12-02, replaces 1080x2048) (composition size in `src/Root.tsx`; render at scale 1, no downscale).
-  Low-res previews here: same composition at scale 0.5 (720x1280).
+- The FINAL render runs on **RunPod** (GPU): `bash videos/Lo_Scontrino/scripts/render_runpod.sh` does everything
+  (packages, npm, KayKit models, picks the GPU graphics mode or falls back to CPU, renders 1988 frames at 1440x2560,
+  adds `audio/voice/voice.wav`, checks size / length / black frames / flashes).
+  Output: `out/Lo_Scontrino_Ep1_1440x2560.mp4`.
+- `scripts/render.mjs` = the renderer alone (`GL=`, `SCALE=`, `FRAMES=a-b`, `CONCURRENCY=`, `TEST_STILL=1`).
+- Sounds for CapCut: `SFX_CapCut.md`.
+- Low-res checks here: `COMP=Film SHOT=f node scripts/stills.mjs out/film/x_ <frames> 0.5`.
