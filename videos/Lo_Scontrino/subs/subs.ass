@@ -1,0 +1,165 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter ExtraBold,136,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,5,2,50,50,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.07,0:00:00.51,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Stanotte
+Dialogue: 0,0:00:00.51,0:00:00.95,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}qualcuno \h{\alpha&HFF&}ti \h{\alpha&HFF&}ha
+Dialogue: 0,0:00:00.95,0:00:01.03,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}qualcuno \h{\alpha&H00&\c&H004DD8FF&}ti \h{\alpha&HFF&}ha
+Dialogue: 0,0:00:01.03,0:00:01.11,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}qualcuno \h{\alpha&H00&\c&H00FFFFFF&}ti \h{\alpha&H00&\c&H004DD8FF&}ha
+Dialogue: 0,0:00:01.11,0:00:01.51,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}infilato \h{\alpha&HFF&}uno
+Dialogue: 0,0:00:01.51,0:00:01.66,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}infilato \h{\alpha&H00&\c&H004DD8FF&}uno
+Dialogue: 0,0:00:01.66,0:00:02.20,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}scontrino \h{\alpha&HFF&}sotto
+Dialogue: 0,0:00:02.20,0:00:02.46,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}scontrino \h{\alpha&H00&\c&H004DD8FF&}sotto
+Dialogue: 0,0:00:02.46,0:00:02.56,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}la \h{\alpha&HFF&}porta
+Dialogue: 0,0:00:02.56,0:00:03.41,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}la \h{\alpha&H00&\c&H004DD8FF&}porta
+Dialogue: 0,0:00:03.41,0:00:03.50,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}È \h{\alpha&HFF&}intestato \h{\alpha&HFF&}a
+Dialogue: 0,0:00:03.50,0:00:03.94,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}È \h{\alpha&H00&\c&H004DD8FF&}intestato \h{\alpha&HFF&}a
+Dialogue: 0,0:00:03.94,0:00:04.00,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}È \h{\alpha&H00&\c&H00FFFFFF&}intestato \h{\alpha&H00&\c&H004DD8FF&}a
+Dialogue: 0,0:00:04.00,0:00:04.16,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}tua \h{\alpha&HFF&}madre
+Dialogue: 0,0:00:04.16,0:00:04.95,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}tua \h{\alpha&H00&\c&H004DD8FF&}madre
+Dialogue: 0,0:00:05.15,0:00:05.49,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Panini \h{\alpha&HFF&}al
+Dialogue: 0,0:00:05.49,0:00:05.59,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Panini \h{\alpha&H00&\c&H004DD8FF&}al
+Dialogue: 0,0:00:05.59,0:00:06.05,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}prosciutto \h{\alpha&HFF&}per
+Dialogue: 0,0:00:06.05,0:00:06.21,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}prosciutto \h{\alpha&H00&\c&H004DD8FF&}per
+Dialogue: 0,0:00:06.21,0:00:06.33,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}la \h{\alpha&HFF&}scuola
+Dialogue: 0,0:00:06.33,0:00:07.14,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}la \h{\alpha&H00&\c&H004DD8FF&}scuola
+Dialogue: 0,0:00:07.14,0:00:08.88,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}1.840
+Dialogue: 0,0:00:09.02,0:00:09.16,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Hai \h{\alpha&HFF&}preso \h{\alpha&HFF&}la
+Dialogue: 0,0:00:09.16,0:00:09.42,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Hai \h{\alpha&H00&\c&H004DD8FF&}preso \h{\alpha&HFF&}la
+Dialogue: 0,0:00:09.42,0:00:09.52,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Hai \h{\alpha&H00&\c&H00FFFFFF&}preso \h{\alpha&H00&\c&H004DD8FF&}la
+Dialogue: 0,0:00:09.52,0:00:10.35,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}giacca
+Dialogue: 0,0:00:10.39,0:00:11.90,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}6.212 \h{\alpha&HFF&}volte
+Dialogue: 0,0:00:11.90,0:00:12.76,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}6.212 \h{\alpha&H00&\c&H004DD8FF&}volte
+Dialogue: 0,0:00:12.84,0:00:13.32,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Calzini \h{\alpha&HFF&}spaiati
+Dialogue: 0,0:00:13.32,0:00:13.83,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Calzini \h{\alpha&H00&\c&H004DD8FF&}spaiati
+Dialogue: 0,0:00:13.83,0:00:14.75,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}ritrovati
+Dialogue: 0,0:00:14.75,0:00:16.22,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}312
+Dialogue: 0,0:00:16.31,0:00:16.63,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Firme \h{\alpha&HFF&}sul
+Dialogue: 0,0:00:16.63,0:00:16.81,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Firme \h{\alpha&H00&\c&H004DD8FF&}sul
+Dialogue: 0,0:00:16.81,0:00:17.19,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}diario \h{\alpha&HFF&}che
+Dialogue: 0,0:00:17.19,0:00:17.31,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}diario \h{\alpha&H00&\c&H004DD8FF&}che
+Dialogue: 0,0:00:17.31,0:00:17.69,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}sapeva \h{\alpha&HFF&}false
+Dialogue: 0,0:00:17.69,0:00:18.36,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}sapeva \h{\alpha&H00&\c&H004DD8FF&}false
+Dialogue: 0,0:00:18.36,0:00:18.41,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}e \h{\alpha&HFF&}non \h{\alpha&HFF&}l'ha
+Dialogue: 0,0:00:18.41,0:00:18.54,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}e \h{\alpha&H00&\c&H004DD8FF&}non \h{\alpha&HFF&}l'ha
+Dialogue: 0,0:00:18.54,0:00:18.70,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}e \h{\alpha&H00&\c&H00FFFFFF&}non \h{\alpha&H00&\c&H004DD8FF&}l'ha
+Dialogue: 0,0:00:18.70,0:00:18.86,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}mai \h{\alpha&HFF&}detto \h{\alpha&HFF&}a
+Dialogue: 0,0:00:18.86,0:00:19.14,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}mai \h{\alpha&H00&\c&H004DD8FF&}detto \h{\alpha&HFF&}a
+Dialogue: 0,0:00:19.14,0:00:19.18,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}mai \h{\alpha&H00&\c&H00FFFFFF&}detto \h{\alpha&H00&\c&H004DD8FF&}a
+Dialogue: 0,0:00:19.18,0:00:19.90,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}papà
+Dialogue: 0,0:00:19.98,0:00:20.60,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}3
+Dialogue: 0,0:00:20.88,0:00:21.23,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Poi \h{\alpha&HFF&}la \h{\alpha&HFF&}carta
+Dialogue: 0,0:00:21.23,0:00:21.35,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Poi \h{\alpha&H00&\c&H004DD8FF&}la \h{\alpha&HFF&}carta
+Dialogue: 0,0:00:21.35,0:00:21.65,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Poi \h{\alpha&H00&\c&H00FFFFFF&}la \h{\alpha&H00&\c&H004DD8FF&}carta
+Dialogue: 0,0:00:21.65,0:00:22.52,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}cambia
+Dialogue: 0,0:00:22.70,0:00:23.04,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Notti \h{\alpha&HFF&}sveglia
+Dialogue: 0,0:00:23.04,0:00:23.40,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Notti \h{\alpha&H00&\c&H004DD8FF&}sveglia
+Dialogue: 0,0:00:23.40,0:00:23.52,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}con \h{\alpha&HFF&}la \h{\alpha&HFF&}tua
+Dialogue: 0,0:00:23.52,0:00:23.60,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}con \h{\alpha&H00&\c&H004DD8FF&}la \h{\alpha&HFF&}tua
+Dialogue: 0,0:00:23.60,0:00:23.76,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}con \h{\alpha&H00&\c&H00FFFFFF&}la \h{\alpha&H00&\c&H004DD8FF&}tua
+Dialogue: 0,0:00:23.76,0:00:24.45,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}febbre
+Dialogue: 0,0:00:24.45,0:00:25.75,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}47
+Dialogue: 0,0:00:25.85,0:00:26.25,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Recite \h{\alpha&HFF&}viste \h{\alpha&HFF&}in
+Dialogue: 0,0:00:26.25,0:00:26.52,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Recite \h{\alpha&H00&\c&H004DD8FF&}viste \h{\alpha&HFF&}in
+Dialogue: 0,0:00:26.52,0:00:26.60,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Recite \h{\alpha&H00&\c&H00FFFFFF&}viste \h{\alpha&H00&\c&H004DD8FF&}in
+Dialogue: 0,0:00:26.60,0:00:26.90,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}prima \h{\alpha&HFF&}fila
+Dialogue: 0,0:00:26.90,0:00:27.62,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}prima \h{\alpha&H00&\c&H004DD8FF&}fila
+Dialogue: 0,0:00:27.62,0:00:28.41,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}9
+Dialogue: 0,0:00:28.50,0:00:28.64,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}In \h{\alpha&HFF&}una \h{\alpha&HFF&}facevi
+Dialogue: 0,0:00:28.64,0:00:28.82,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}In \h{\alpha&H00&\c&H004DD8FF&}una \h{\alpha&HFF&}facevi
+Dialogue: 0,0:00:28.82,0:00:29.17,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}In \h{\alpha&H00&\c&H00FFFFFF&}una \h{\alpha&H00&\c&H004DD8FF&}facevi
+Dialogue: 0,0:00:29.17,0:00:29.95,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}l'albero
+Dialogue: 0,0:00:29.95,0:00:30.05,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Ha \h{\alpha&HFF&}applaudito
+Dialogue: 0,0:00:30.05,0:00:30.59,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Ha \h{\alpha&H00&\c&H004DD8FF&}applaudito
+Dialogue: 0,0:00:30.59,0:00:30.73,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}più \h{\alpha&HFF&}di \h{\alpha&HFF&}tutti
+Dialogue: 0,0:00:30.73,0:00:30.86,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}più \h{\alpha&H00&\c&H004DD8FF&}di \h{\alpha&HFF&}tutti
+Dialogue: 0,0:00:30.86,0:00:31.70,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}più \h{\alpha&H00&\c&H00FFFFFF&}di \h{\alpha&H00&\c&H004DD8FF&}tutti
+Dialogue: 0,0:00:31.73,0:00:31.91,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Sto \h{\alpha&HFF&}bene
+Dialogue: 0,0:00:31.91,0:00:32.33,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Sto \h{\alpha&H00&\c&H004DD8FF&}bene
+Dialogue: 0,0:00:32.33,0:00:33.29,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}tranquillo
+Dialogue: 0,0:00:33.29,0:00:33.55,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}detto \h{\alpha&HFF&}quando
+Dialogue: 0,0:00:33.55,0:00:33.84,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}detto \h{\alpha&H00&\c&H004DD8FF&}quando
+Dialogue: 0,0:00:33.84,0:00:33.98,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}non \h{\alpha&HFF&}stava \h{\alpha&HFF&}bene
+Dialogue: 0,0:00:33.98,0:00:34.28,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}non \h{\alpha&H00&\c&H004DD8FF&}stava \h{\alpha&HFF&}bene
+Dialogue: 0,0:00:34.28,0:00:34.92,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}non \h{\alpha&H00&\c&H00FFFFFF&}stava \h{\alpha&H00&\c&H004DD8FF&}bene
+Dialogue: 0,0:00:34.92,0:00:35.52,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}quantità \h{\alpha&HFF&}non
+Dialogue: 0,0:00:35.52,0:00:35.68,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}quantità \h{\alpha&H00&\c&H004DD8FF&}non
+Dialogue: 0,0:00:35.68,0:00:36.80,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}disponibile
+Dialogue: 0,0:00:36.86,0:00:36.96,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}La \h{\alpha&HFF&}porta \h{\alpha&HFF&}che
+Dialogue: 0,0:00:36.96,0:00:37.28,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}La \h{\alpha&H00&\c&H004DD8FF&}porta \h{\alpha&HFF&}che
+Dialogue: 0,0:00:37.28,0:00:37.40,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}La \h{\alpha&H00&\c&H00FFFFFF&}porta \h{\alpha&H00&\c&H004DD8FF&}che
+Dialogue: 0,0:00:37.40,0:00:37.48,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}le \h{\alpha&HFF&}hai \h{\alpha&HFF&}sbattuto
+Dialogue: 0,0:00:37.48,0:00:37.56,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}le \h{\alpha&H00&\c&H004DD8FF&}hai \h{\alpha&HFF&}sbattuto
+Dialogue: 0,0:00:37.56,0:00:37.96,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}le \h{\alpha&H00&\c&H00FFFFFF&}hai \h{\alpha&H00&\c&H004DD8FF&}sbattuto
+Dialogue: 0,0:00:37.96,0:00:38.06,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}in \h{\alpha&HFF&}faccia \h{\alpha&HFF&}a
+Dialogue: 0,0:00:38.06,0:00:38.34,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}in \h{\alpha&H00&\c&H004DD8FF&}faccia \h{\alpha&HFF&}a
+Dialogue: 0,0:00:38.34,0:00:38.40,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}in \h{\alpha&H00&\c&H00FFFFFF&}faccia \h{\alpha&H00&\c&H004DD8FF&}a
+Dialogue: 0,0:00:38.40,0:00:38.82,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}15 \h{\alpha&HFF&}anni
+Dialogue: 0,0:00:38.82,0:00:39.47,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}15 \h{\alpha&H00&\c&H004DD8FF&}anni
+Dialogue: 0,0:00:39.47,0:00:40.01,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}perdonata \h{\alpha&HFF&}la
+Dialogue: 0,0:00:40.01,0:00:40.11,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}perdonata \h{\alpha&H00&\c&H004DD8FF&}la
+Dialogue: 0,0:00:40.11,0:00:40.35,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}sera \h{\alpha&HFF&}stessa
+Dialogue: 0,0:00:40.35,0:00:41.25,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}sera \h{\alpha&H00&\c&H004DD8FF&}stessa
+Dialogue: 0,0:00:41.33,0:00:42.19,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Messaggi \h{\alpha&HFF&}Sei
+Dialogue: 0,0:00:42.19,0:00:42.37,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Messaggi \h{\alpha&H00&\c&H004DD8FF&}Sei
+Dialogue: 0,0:00:42.37,0:00:43.19,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}arrivato
+Dialogue: 0,0:00:43.19,0:00:43.57,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}rimasti \h{\alpha&HFF&}senza
+Dialogue: 0,0:00:43.57,0:00:43.85,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}rimasti \h{\alpha&H00&\c&H004DD8FF&}senza
+Dialogue: 0,0:00:43.85,0:00:44.76,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}risposta
+Dialogue: 0,0:00:44.76,0:00:46.42,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}214
+Dialogue: 0,0:00:46.49,0:00:46.81,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Guardi \h{\alpha&HFF&}i \h{\alpha&HFF&}prezzi
+Dialogue: 0,0:00:46.81,0:00:46.88,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Guardi \h{\alpha&H00&\c&H004DD8FF&}i \h{\alpha&HFF&}prezzi
+Dialogue: 0,0:00:46.88,0:00:47.66,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Guardi \h{\alpha&H00&\c&H00FFFFFF&}i \h{\alpha&H00&\c&H004DD8FF&}prezzi
+Dialogue: 0,0:00:47.66,0:00:47.84,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Non \h{\alpha&HFF&}c'è \h{\alpha&HFF&}un
+Dialogue: 0,0:00:47.84,0:00:48.02,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Non \h{\alpha&H00&\c&H004DD8FF&}c'è \h{\alpha&HFF&}un
+Dialogue: 0,0:00:48.02,0:00:48.21,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Non \h{\alpha&H00&\c&H00FFFFFF&}c'è \h{\alpha&H00&\c&H004DD8FF&}un
+Dialogue: 0,0:00:48.21,0:00:48.92,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}euro
+Dialogue: 0,0:00:48.92,0:00:49.31,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Pagato \h{\alpha&HFF&}con \h{\alpha&HFF&}il
+Dialogue: 0,0:00:49.31,0:00:49.47,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H004DD8FF&}con \h{\alpha&HFF&}il
+Dialogue: 0,0:00:49.47,0:00:49.65,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H00FFFFFF&}con \h{\alpha&H00&\c&H004DD8FF&}il
+Dialogue: 0,0:00:49.65,0:00:50.44,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}sonno
+Dialogue: 0,0:00:50.44,0:00:50.82,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Pagato \h{\alpha&HFF&}con \h{\alpha&HFF&}il
+Dialogue: 0,0:00:50.82,0:00:50.96,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H004DD8FF&}con \h{\alpha&HFF&}il
+Dialogue: 0,0:00:50.96,0:00:51.11,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H00FFFFFF&}con \h{\alpha&H00&\c&H004DD8FF&}il
+Dialogue: 0,0:00:51.11,0:00:51.41,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}corso \h{\alpha&HFF&}di
+Dialogue: 0,0:00:51.41,0:00:51.53,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}corso \h{\alpha&H00&\c&H004DD8FF&}di
+Dialogue: 0,0:00:51.53,0:00:51.97,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}pittura \h{\alpha&HFF&}che \h{\alpha&HFF&}non
+Dialogue: 0,0:00:51.97,0:00:52.07,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}pittura \h{\alpha&H00&\c&H004DD8FF&}che \h{\alpha&HFF&}non
+Dialogue: 0,0:00:52.07,0:00:52.19,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}pittura \h{\alpha&H00&\c&H00FFFFFF&}che \h{\alpha&H00&\c&H004DD8FF&}non
+Dialogue: 0,0:00:52.19,0:00:52.33,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}ha \h{\alpha&HFF&}mai \h{\alpha&HFF&}finito
+Dialogue: 0,0:00:52.33,0:00:52.57,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}ha \h{\alpha&H00&\c&H004DD8FF&}mai \h{\alpha&HFF&}finito
+Dialogue: 0,0:00:52.57,0:00:53.49,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}ha \h{\alpha&H00&\c&H00FFFFFF&}mai \h{\alpha&H00&\c&H004DD8FF&}finito
+Dialogue: 0,0:00:53.49,0:00:53.87,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Pagato \h{\alpha&HFF&}con \h{\alpha&HFF&}la
+Dialogue: 0,0:00:53.87,0:00:53.99,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H004DD8FF&}con \h{\alpha&HFF&}la
+Dialogue: 0,0:00:53.99,0:00:54.09,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Pagato \h{\alpha&H00&\c&H00FFFFFF&}con \h{\alpha&H00&\c&H004DD8FF&}la
+Dialogue: 0,0:00:54.09,0:00:54.50,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}vacanza
+Dialogue: 0,0:00:54.50,0:00:55.40,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}rimandata
+Dialogue: 0,0:00:55.40,0:00:55.60,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}ogni \h{\alpha&HFF&}estate
+Dialogue: 0,0:00:55.60,0:00:56.58,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}ogni \h{\alpha&H00&\c&H004DD8FF&}estate
+Dialogue: 0,0:00:56.58,0:00:56.97,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Totale \h{\alpha&HFF&}da
+Dialogue: 0,0:00:56.97,0:00:57.07,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Totale \h{\alpha&H00&\c&H004DD8FF&}da
+Dialogue: 0,0:00:57.07,0:00:57.91,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}pagare
+Dialogue: 0,0:00:57.91,0:00:58.68,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}zero
+Dialogue: 0,0:00:59.64,0:00:59.96,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}Tranne \h{\alpha&HFF&}una \h{\alpha&HFF&}cosa
+Dialogue: 0,0:00:59.96,0:01:00.12,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Tranne \h{\alpha&H00&\c&H004DD8FF&}una \h{\alpha&HFF&}cosa
+Dialogue: 0,0:01:00.12,0:01:00.93,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}Tranne \h{\alpha&H00&\c&H00FFFFFF&}una \h{\alpha&H00&\c&H004DD8FF&}cosa
+Dialogue: 0,0:01:02.82,0:01:02.96,Sub,,0,0,0,,{\pos(720,1880)}{\i1\alpha&H00&\c&H00E6DCFF&}Hai \h{\i1\alpha&HFF&}preso \h{\i1\alpha&HFF&}la
+Dialogue: 0,0:01:02.96,0:01:03.28,Sub,,0,0,0,,{\pos(720,1880)}{\i1\alpha&H00&\c&H00C7B3FF&}Hai \h{\i1\alpha&H00&\c&H00E6DCFF&}preso \h{\i1\alpha&HFF&}la
+Dialogue: 0,0:01:03.28,0:01:03.42,Sub,,0,0,0,,{\pos(720,1880)}{\i1\alpha&H00&\c&H00C7B3FF&}Hai \h{\i1\alpha&H00&\c&H00C7B3FF&}preso \h{\i1\alpha&H00&\c&H00E6DCFF&}la
+Dialogue: 0,0:01:03.42,0:01:04.22,Sub,,0,0,0,,{\pos(720,1880)}{\i1\alpha&H00&\c&H00E6DCFF&}giacca?
+Dialogue: 0,0:01:04.22,0:01:04.30,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}E \h{\alpha&HFF&}sul \h{\alpha&HFF&}tuo
+Dialogue: 0,0:01:04.30,0:01:04.47,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}E \h{\alpha&H00&\c&H004DD8FF&}sul \h{\alpha&HFF&}tuo
+Dialogue: 0,0:01:04.47,0:01:04.61,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}E \h{\alpha&H00&\c&H00FFFFFF&}sul \h{\alpha&H00&\c&H004DD8FF&}tuo
+Dialogue: 0,0:01:04.61,0:01:05.33,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}scontrino
+Dialogue: 0,0:01:05.33,0:01:05.55,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}cosa \h{\alpha&HFF&}c'è
+Dialogue: 0,0:01:05.55,0:01:05.69,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H00FFFFFF&}cosa \h{\alpha&H00&\c&H004DD8FF&}c'è
+Dialogue: 0,0:01:05.69,0:01:06.60,Sub,,0,0,0,,{\pos(720,1880)}{\alpha&H00&\c&H004DD8FF&}scritto?
