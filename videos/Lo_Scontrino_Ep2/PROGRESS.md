@@ -15,3 +15,6 @@
 - 2026-12-03 19:36: look test approved ("it's okkk"). All 22 shots built (sets4.ts: classroom, pizza, party, scooter,
   study corner + June calendar, suitcase; daytime street). 40 stills sent (qc/sent/1936_stills_*.jpg), QC in QC_NOTES.md.
   Waiting for the user's OK on the stills; then sound + music + subtitles here, then the pod render.
+- 2026-12-03 19:40: stills approved ("it's perfect"). Sound made here: 45 Mixkit effects + Piano Reflections (gate
+  20.2-62.2 and 69.7-end), audio/final_mix.m4a. Exact word timings (174 words) -> subs/subs.ass + 2 .srt. Pod scripts
+  renamed for Ep. 2 (2176 frames). Preview sent: qc/sent/1940_anteprima_ep2_suoni_sottotitoli.mp4.

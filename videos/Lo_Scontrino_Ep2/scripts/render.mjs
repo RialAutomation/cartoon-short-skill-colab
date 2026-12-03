@@ -7,7 +7,7 @@ import fs from "node:fs"; import path from "node:path";
 const tmp = path.resolve("out/.tmp"); fs.mkdirSync(tmp, { recursive: true }); process.env.TMPDIR = process.env.TEMP = process.env.TMP = tmp;
 const { bundle } = await import("@remotion/bundler");
 const { renderMedia, renderStill, selectComposition } = await import("@remotion/renderer");
-const out = path.resolve(process.argv[2] ?? "out/Lo_Scontrino_video.mp4"); fs.mkdirSync(path.dirname(out), { recursive: true });
+const out = path.resolve(process.argv[2] ?? "out/Lo_Scontrino_Ep2_video.mp4"); fs.mkdirSync(path.dirname(out), { recursive: true });
 const gl = process.env.GL ?? "angle-egl", scale = Number(process.env.SCALE ?? 1), concurrency = Number(process.env.CONCURRENCY ?? 4);
 const frameRange = process.env.FRAMES ? process.env.FRAMES.split("-").map(Number) : null;
 const browserExecutable = process.env.REMOTION_CHROME || null;

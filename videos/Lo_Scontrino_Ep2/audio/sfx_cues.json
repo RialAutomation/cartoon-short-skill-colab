@@ -1,0 +1,381 @@
+{
+ "about": "Lo scontrino Ep. 2 sound effects (Mixkit Free License, no credit needed). kind hit = peak -12 dB under the voice; bed = 12 dB lower.",
+ "music": {
+  "file": "audio/music/music.mp3",
+  "search": "Mixkit 'Piano Reflections' (music id 22), same as Ep. 1",
+  "start": 20.2,
+  "on": [
+   [
+    20.2,
+    62.2
+   ],
+   [
+    69.7,
+    72.53
+   ]
+  ],
+  "note": "script: no music in the comic part (0-20 s), enters at 'Poi la carta cambia'; total silence for 'Tranne una cosa' (series signature, same as Ep. 1); back softly after his voice message"
+ },
+ "cues": [
+  {
+   "id": "room_night",
+   "t": 0.0,
+   "max": 3.6,
+   "kind": "bed",
+   "search": "Mixkit 'Summer night crickets' (id 1787)",
+   "it": "notte in camera (grilli lontani)"
+  },
+  {
+   "id": "jacket",
+   "t": 0.0,
+   "max": 1.2,
+   "kind": "hit",
+   "search": "Mixkit 'Cloth slide out' (id 1898)",
+   "it": "il giubbotto preso dall'armadio"
+  },
+  {
+   "id": "paper_pull",
+   "t": 0.2,
+   "max": 2.6,
+   "kind": "hit",
+   "search": "Mixkit 'Papers being moved or wrinkling' (id 2379)",
+   "it": "lo scontrino che esce dalla tasca"
+  },
+  {
+   "id": "print_compiti",
+   "t": 5.54,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "stampa: Compiti fatti copiare"
+  },
+  {
+   "id": "whoosh_1",
+   "t": 5.45,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Air woosh' (id 1489)",
+   "it": "passaggio al ricordo"
+  },
+  {
+   "id": "class_kids",
+   "t": 5.7,
+   "max": 2.6,
+   "kind": "bed",
+   "search": "Mixkit 'Children voices in school' (id 2254)",
+   "it": "classe di terza elementare"
+  },
+  {
+   "id": "pencil_1",
+   "t": 6.8,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Writing pencil' (id 3194)",
+   "it": "matita che copia"
+  },
+  {
+   "id": "pencil_2",
+   "t": 7.5,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Short pencil writing' (id 2376)",
+   "it": "matita che copia"
+  },
+  {
+   "id": "door_open",
+   "t": 8.2,
+   "max": 1.2,
+   "kind": "hit",
+   "search": "Mixkit 'Creaky door open' (id 195)",
+   "it": "porta di casa aperta"
+  },
+  {
+   "id": "box_slide",
+   "t": 12.5,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Paper quick movement' (id 2380)",
+   "it": "cartone della pizza spinto"
+  },
+  {
+   "id": "teen_laugh",
+   "t": 14.3,
+   "max": 1.4,
+   "kind": "hit",
+   "search": "Mixkit 'Laughing teenager' (id 428)",
+   "it": "risata con la pizza"
+  },
+  {
+   "id": "voice_end",
+   "t": 19.55,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Message pop alert' (id 2354)",
+   "it": "il vocale finisce"
+  },
+  {
+   "id": "print_cambia",
+   "t": 20.19,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "stampa: la carta cambia"
+  },
+  {
+   "id": "whoosh_2",
+   "t": 21.6,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Air woosh' (id 1489)",
+   "it": "passaggio alla macchina"
+  },
+  {
+   "id": "street_night",
+   "t": 21.7,
+   "max": 4.5,
+   "kind": "bed",
+   "search": "Mixkit 'Summer night crickets loop' (id 1789)",
+   "it": "notte sotto casa"
+  },
+  {
+   "id": "car_laugh",
+   "t": 22.4,
+   "max": 1.6,
+   "kind": "hit",
+   "search": "Mixkit 'Laughing teenagers' (id 429)",
+   "it": "risate in macchina"
+  },
+  {
+   "id": "clock_beep",
+   "t": 24.95,
+   "max": 0.5,
+   "kind": "hit",
+   "search": "Mixkit 'Digital quick tone' (id 2866)",
+   "it": "l'orologio segna le 03:00"
+  },
+  {
+   "id": "cloth_shoulder",
+   "t": 26.6,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Cloth slide out' (id 1898)",
+   "it": "mano sulla spalla"
+  },
+  {
+   "id": "clock_tick",
+   "t": 29.8,
+   "max": 5.0,
+   "kind": "bed",
+   "search": "Mixkit 'Tick tock clock close up' (id 1059)",
+   "it": "notte prima della maturità"
+  },
+  {
+   "id": "page_turn",
+   "t": 30.5,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "Mixkit 'Big paper page turn' (id 1105)",
+   "it": "pagina del libro di storia"
+  },
+  {
+   "id": "print_diradano",
+   "t": 34.91,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "stampa: le righe si diradano"
+  },
+  {
+   "id": "typing",
+   "t": 36.75,
+   "max": 1.5,
+   "kind": "hit",
+   "search": "Mixkit 'Smartphone typing' (id 1393)",
+   "it": "scrivi Stasera non posso"
+  },
+  {
+   "id": "send_pop",
+   "t": 38.3,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Bubble pop up alert notification' (id 2357)",
+   "it": "messaggio inviato"
+  },
+  {
+   "id": "notif_1",
+   "t": 40.0,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Dry pop up notification alert' (id 2356)",
+   "it": "Auguri (notifica)"
+  },
+  {
+   "id": "notif_2",
+   "t": 40.85,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Dry pop up notification alert' (id 2356)",
+   "it": "Auguri (notifica)"
+  },
+  {
+   "id": "notif_3",
+   "t": 41.6,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Dry pop up notification alert' (id 2356)",
+   "it": "Auguri (notifica)"
+  },
+  {
+   "id": "notif_4",
+   "t": 42.3,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Dry pop up notification alert' (id 2356)",
+   "it": "Auguri (notifica)"
+  },
+  {
+   "id": "suitcase",
+   "t": 43.8,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "Mixkit 'Paper crinkle' (id 2385)",
+   "it": "vestiti nella valigia"
+  },
+  {
+   "id": "msg_torni",
+   "t": 45.5,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Message pop alert' (id 2354)",
+   "it": "Ci vediamo quando torni?"
+  },
+  {
+   "id": "type_certo",
+   "t": 46.1,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Smartphone typing' (id 1393)",
+   "it": "certo!"
+  },
+  {
+   "id": "print_pagato",
+   "t": 49.94,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "stampa: Pagato con"
+  },
+  {
+   "id": "party_cheer",
+   "t": 49.85,
+   "max": 1.6,
+   "kind": "hit",
+   "search": "Mixkit 'Birthday crowd party cheer' (id 531)",
+   "it": "festa dei 18"
+  },
+  {
+   "id": "party_laugh",
+   "t": 50.3,
+   "max": 3.2,
+   "kind": "bed",
+   "search": "Mixkit 'Laughing teenagers' (id 429)",
+   "it": "festa dei 18"
+  },
+  {
+   "id": "ringtone",
+   "t": 51.2,
+   "max": 1.3,
+   "kind": "hit",
+   "search": "Mixkit 'Marimba ringtone' (id 1359)",
+   "it": "lo chiami tu"
+  },
+  {
+   "id": "clock_single",
+   "t": 52.5,
+   "max": 0.5,
+   "kind": "hit",
+   "search": "Mixkit 'Clock ticker single' (id 1061)",
+   "it": "le 23:00"
+  },
+  {
+   "id": "keys",
+   "t": 53.2,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Keys moving' (id 1558)",
+   "it": "prende le chiavi"
+  },
+  {
+   "id": "paper_test",
+   "t": 54.1,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "Mixkit 'Paper quick movement' (id 2380)",
+   "it": "la verifica sul banco"
+  },
+  {
+   "id": "scooter",
+   "t": 56.8,
+   "max": 2.4,
+   "kind": "hit",
+   "search": "Mixkit 'Motorcycle hum passing by' (id 2732)",
+   "it": "il motorino"
+  },
+  {
+   "id": "scrape",
+   "t": 58.3,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "Mixkit 'Metallic door sliding' (id 1534)",
+   "it": "graffio contro il muretto"
+  },
+  {
+   "id": "scrape_2",
+   "t": 58.45,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "Mixkit 'Metallic sword scrape' (id 2799)",
+   "it": "graffio"
+  },
+  {
+   "id": "print_totale",
+   "t": 60.86,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "stampa: totale 0,00"
+  },
+  {
+   "id": "print_long",
+   "t": 63.9,
+   "max": 3.2,
+   "kind": "hit",
+   "search": "Mixkit 'Vintage dot printing' (id 1371)",
+   "it": "l'ultima riga lentissima"
+  },
+  {
+   "id": "tap_play",
+   "t": 67.25,
+   "max": 0.4,
+   "kind": "hit",
+   "search": "Mixkit 'Light button' (id 2580)",
+   "it": "premi play"
+  },
+  {
+   "id": "counter_click",
+   "t": 69.7,
+   "max": 0.5,
+   "kind": "hit",
+   "search": "Mixkit 'Classic click' (id 1117)",
+   "it": "il contatore scatta 3.401"
+  },
+  {
+   "id": "rec_start",
+   "t": 70.45,
+   "max": 0.5,
+   "kind": "hit",
+   "search": "Mixkit 'Bubble pop up alert notification' (id 2357)",
+   "it": "inizi a registrare"
+  }
+ ]
+}
