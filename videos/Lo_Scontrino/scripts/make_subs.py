@@ -32,7 +32,8 @@ def ts(t):
     return f"{h}:{m:02d}:{t % 60:05.2f}"
 
 
-def main():
+def build_groups():
+    """The words (with display text "d") and their on-screen groups; shared with make_srt.py."""
     src = "audio/voice/words.json" if os.path.exists("audio/voice/words.json") else "audio/voice/words_energy.json"
     words = json.load(open(src))
     L = json.load(open("audio/voice/lines.json"))
@@ -64,7 +65,11 @@ def main():
             groups.append(cur); cur = []
     if cur:
         groups.append(cur)
+    return words, groups, src
 
+
+def main():
+    words, groups, src = build_groups()
     ev = []
     for gi, g in enumerate(groups):
         nxt = groups[gi + 1][0]["s"] - LEAD if gi + 1 < len(groups) else 99
