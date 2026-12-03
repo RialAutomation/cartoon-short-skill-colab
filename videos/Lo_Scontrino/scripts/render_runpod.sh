@@ -56,3 +56,12 @@ echo "-- sudden flashes (brightness jump > 40 between frames, should print nothi
 ffmpeg -hide_banner -i "$F" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=out/yavg.txt" -an -f null - >/dev/null 2>&1
 awk -F= '/YAVG/{v=$2; if (n && (v-p>40 || p-v>40)) printf "   frame %d: %.0f -> %.0f\n", n, p, v; p=v; n++}' out/yavg.txt
 echo "DONE: $F"
+
+echo "== 7 sound effects + music (only if the sounds were downloaded into audio/sfx and audio/music)"
+if ls audio/sfx/*.mp3 audio/sfx/*.wav audio/sfx/*.ogg >/dev/null 2>&1; then
+  python3 -c "import numpy" 2>/dev/null || pip install -q numpy || $SUDO apt-get install -y -qq python3-numpy
+  python3 scripts/mix_audio.py
+  echo "DONE: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4 (report: out/mix_report.txt)"
+else
+  echo "   no sounds in audio/sfx yet: download them, then run  python3 scripts/mix_audio.py"
+fi

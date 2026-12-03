@@ -31,3 +31,13 @@ cd .. && SHOT=hook,receipt,giacca,panini node scripts/stills.mjs out/look/full_ 
 - `scripts/render.mjs` = the renderer alone (`GL=`, `SCALE=`, `FRAMES=a-b`, `CONCURRENCY=`, `TEST_STILL=1`).
 - Sounds for CapCut: `SFX_CapCut.md`.
 - Low-res checks here: `COMP=Film SHOT=f node scripts/stills.mjs out/film/x_ <frames> 0.5`.
+
+## Sound effects + music (user rules 2026-12-03)
+- The user asked for effects AND background music in the video (overrides "no music" for this film).
+- Effects sit at **-12 dB** under the voice (hits); background beds 12 dB lower; music = soft piano, no vocals,
+  ~18 dB under the voice and ducked 4 dB while the voice speaks. Whole mix then lifted to -14 LUFS / -1 dBTP.
+- Cue list with exact seconds and search words: `audio/sfx_cues.json` (34 cues). Files go in `audio/sfx/<id>.mp3`,
+  music in `audio/music/music.mp3`, licence log in `audio/sfx/LICENSES.csv` (id,file,source_url,license).
+- Real recorded sounds only, from Mixkit (free licence) or Pixabay (content licence); commercial use OK.
+- `python3 scripts/mix_audio.py` -> `out/Lo_Scontrino_Ep1_1440x2560_mix.mp4` + `out/mix_report.txt`.
+  `render_runpod.sh` runs it as step 7 when the sounds are there. The voice-only video is kept too.
