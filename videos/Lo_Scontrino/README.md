@@ -38,6 +38,7 @@ cd .. && SHOT=hook,receipt,giacca,panini node scripts/stills.mjs out/look/full_ 
   ~18 dB under the voice and ducked 4 dB while the voice speaks. Whole mix then lifted to -14 LUFS / -1 dBTP.
 - Cue list with exact seconds and search words: `audio/sfx_cues.json` (34 cues). Files go in `audio/sfx/<id>.mp3`,
   music in `audio/music/music.mp3`, licence log in `audio/sfx/LICENSES.csv` (id,file,source_url,license).
-- Real recorded sounds only, from Mixkit (free licence) or Pixabay (content licence); commercial use OK.
+- Real recorded sounds only, from Mixkit (free licence); commercial use OK. `scripts/get_sounds.py` finds and downloads
+  them on the pod by itself (the user has no Claude on the pod: everything must run from one terminal paste).
 - `python3 scripts/mix_audio.py` -> `out/Lo_Scontrino_Ep1_1440x2560_mix.mp4` + `out/mix_report.txt`.
   `render_runpod.sh` runs it as step 7 when the sounds are there. The voice-only video is kept too.

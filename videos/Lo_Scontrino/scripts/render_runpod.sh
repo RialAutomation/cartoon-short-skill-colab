@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FINAL RENDER of "Lo scontrino – Ep. 1" on a RunPod pod (Ubuntu, ideally with an NVIDIA GPU).
 # Run from anywhere:  bash videos/Lo_Scontrino/scripts/render_runpod.sh
-# Output: videos/Lo_Scontrino/out/Lo_Scontrino_Ep1_1440x2560.mp4 (1440x2560, 30 fps, 66.25 s, voice included)
+# Output: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4 (voice + effects at -12 dB + soft piano) and out/Lo_Scontrino_Ep1_1440x2560.mp4 (voice only)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SUDO=""; [ "$(id -u)" != "0" ] && SUDO="sudo"
@@ -57,11 +57,9 @@ ffmpeg -hide_banner -i "$F" -vf "signalstats,metadata=print:key=lavfi.signalstat
 awk -F= '/YAVG/{v=$2; if (n && (v-p>40 || p-v>40)) printf "   frame %d: %.0f -> %.0f\n", n, p, v; p=v; n++}' out/yavg.txt
 echo "DONE: $F"
 
-echo "== 7 sound effects + music (only if the sounds were downloaded into audio/sfx and audio/music)"
-if ls audio/sfx/*.mp3 audio/sfx/*.wav audio/sfx/*.ogg >/dev/null 2>&1; then
-  python3 -c "import numpy" 2>/dev/null || pip install -q numpy || $SUDO apt-get install -y -qq python3-numpy
-  python3 scripts/mix_audio.py
-  echo "DONE: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4 (report: out/mix_report.txt)"
-else
-  echo "   no sounds in audio/sfx yet: download them, then run  python3 scripts/mix_audio.py"
-fi
+echo "== 7 sound effects + soft piano (downloaded from Mixkit, free licence) and the final mix"
+python3 -c "import numpy" 2>/dev/null || pip install -q numpy 2>/dev/null || $SUDO apt-get install -y -qq python3-numpy
+python3 scripts/get_sounds.py || echo "   (sound download had a problem, mixing with what is there)"
+python3 scripts/mix_audio.py
+echo "DONE: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4  (with effects + music)"
+echo "      out/Lo_Scontrino_Ep1_1440x2560.mp4      (voice only)"
