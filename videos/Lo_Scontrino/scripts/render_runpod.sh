@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FINAL RENDER of "Lo scontrino – Ep. 1" on a RunPod pod (Ubuntu, ideally with an NVIDIA GPU).
 # Run from anywhere:  bash videos/Lo_Scontrino/scripts/render_runpod.sh
-# Output: out/Lo_Scontrino_Ep1_1440x2560_mix.mp4 (voice + effects at -12 dB + soft piano) and out/Lo_Scontrino_Ep1_1440x2560.mp4 (voice only)
+# Output: out/Lo_Scontrino_FINALE.mp4 (voice + effects + piano + subtitles), out/Lo_Scontrino_FINALE_senza_sottotitoli.mp4 (same, no subtitles)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SUDO=""; [ "$(id -u)" != "0" ] && SUDO="sudo"
