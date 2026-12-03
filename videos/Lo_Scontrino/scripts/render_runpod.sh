@@ -8,10 +8,10 @@ SUDO=""; [ "$(id -u)" != "0" ] && SUDO="sudo"
 echo "== 1/6 system packages (ffmpeg, fonts for the receipt text, browser libraries)"
 export DEBIAN_FRONTEND=noninteractive
 $SUDO apt-get update -qq
-$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy fonts-dejavu-core \
+$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy python3-venv fonts-dejavu-core \
   libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 \
   libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libegl1 libgles2 >/dev/null 2>&1 || \
-$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy fonts-dejavu-core \
+$SUDO apt-get install -y -qq git curl ca-certificates ffmpeg python3 python3-numpy python3-venv fonts-dejavu-core \
   libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2 libxrandr2 libxkbcommon0 \
   libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libegl1 libgles2
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]; then
@@ -28,21 +28,28 @@ mkdir -p assets
 [ -d assets/KayKit-Restaurant-Bits-1.0 ] || git clone -q --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0.git assets/KayKit-Restaurant-Bits-1.0
 ls public/furn/bed_single_A.gltf public/rest/kitchentable_A.gltf >/dev/null
 
-echo "== 4/6 pick the graphics mode (GPU first, CPU as fallback)"
 mkdir -p out
-GL_OK=""
-for g in ${GL:-angle-egl egl vulkan swangle}; do
-  rm -f out/test_gl.jpg
-  if GL=$g TEST_STILL=1 timeout 900 node scripts/render.mjs out/test_gl.jpg >out/test_gl_$g.log 2>&1 && [ -s out/test_gl.jpg ] && \
-     [ "$(stat -c %s out/test_gl.jpg)" -gt 60000 ]; then GL_OK=$g; break; fi
-  echo "   $g: not working here (see out/test_gl_$g.log)"
-done
-[ -n "$GL_OK" ] || { echo "No graphics mode works on this pod."; exit 1; }
-echo "   using GL=$GL_OK  (test frame: out/test_gl.jpg)"
-CONC=${CONCURRENCY:-$([ "$GL_OK" = swangle ] && nproc | awk '{print ($1>16)?16:$1}' || echo 6)}
-
-echo "== 5/6 render 1988 frames at 1440x2560 (concurrency $CONC)"
-GL=$GL_OK CONCURRENCY=$CONC node scripts/render.mjs out/Lo_Scontrino_video.mp4
+NB=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 out/Lo_Scontrino_video.mp4 2>/dev/null || echo 0)
+if [ "${FORCE_RENDER:-0}" != "1" ] && [ "$NB" = "1988" ]; then
+  echo "== 4-5/6 the video is already rendered (out/Lo_Scontrino_video.mp4, 1988 frames): not rendering it again"
+else
+echo "== 4/6 pick the graphics mode (GPU first, CPU as fallback)"
+  mkdir -p out
+  GL_OK=""
+  for g in ${GL:-angle-egl egl vulkan swangle}; do
+    rm -f out/test_gl.jpg
+    if GL=$g TEST_STILL=1 timeout 900 node scripts/render.mjs out/test_gl.jpg >out/test_gl_$g.log 2>&1 && [ -s out/test_gl.jpg ] && \
+       [ "$(stat -c %s out/test_gl.jpg)" -gt 60000 ]; then GL_OK=$g; break; fi
+    echo "   $g: not working here (see out/test_gl_$g.log)"
+  done
+  [ -n "$GL_OK" ] || { echo "No graphics mode works on this pod."; exit 1; }
+  echo "   using GL=$GL_OK  (test frame: out/test_gl.jpg)"
+  CONC=${CONCURRENCY:-$([ "$GL_OK" = swangle ] && nproc | awk '{print ($1>16)?16:$1}' || echo 6)}
+  
+  echo "== 5/6 render 1988 frames at 1440x2560 (concurrency $CONC)"
+  GL=$GL_OK CONCURRENCY=$CONC node scripts/render.mjs out/Lo_Scontrino_video.mp4
+  
+fi
 
 echo "== 6/6 add the voice (levelled: no clipping) + checks"
 python3 scripts/master_audio.py audio/voice/voice.wav out/voice_master.wav
@@ -60,3 +67,8 @@ echo "DONE: $F"
 
 echo "== 7 effects (-12 dB) + soft piano"
 bash scripts/add_sounds.sh || echo "   (sounds step failed: run  bash videos/Lo_Scontrino/scripts/add_sounds.sh  again)"
+
+echo "== 8 word-by-word subtitles"
+bash scripts/add_subs.sh || echo "   (subtitles step failed: run  bash videos/Lo_Scontrino/scripts/add_subs.sh  again)"
+echo
+echo "VIDEO DA PUBBLICARE: $(pwd)/out/Lo_Scontrino_FINALE_sottotitoli.mp4"

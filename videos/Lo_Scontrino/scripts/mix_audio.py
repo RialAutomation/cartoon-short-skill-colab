@@ -54,7 +54,16 @@ def db(x):
     return 20 * np.log10(max(float(x), 1e-9))
 
 
+MANIFEST = {}
+try:
+    MANIFEST = json.load(open(os.path.join(SFX_DIR, "manifest.json")))
+except Exception:
+    pass
+
+
 def find(folder, stem):
+    if stem in MANIFEST and os.path.exists(MANIFEST[stem]):
+        return MANIFEST[stem]
     for e in EXTS:
         p = os.path.join(folder, stem + e)
         if os.path.exists(p):
@@ -175,6 +184,10 @@ if os.path.exists(os.path.join(SFX_DIR, "LICENSES.csv")):
 nolic = [u for u in used if u not in lic]
 if music and os.path.exists(music) and "music" not in lic: nolic.append("music")
 log(f"effects placed: {len(used)}/{len(cues)}")
+if not used:
+    d = os.path.abspath(SFX_DIR)
+    log(f"DIAGNOSI: cartella {d} esiste={os.path.isdir(d)} file={sorted(os.listdir(d))[:12] if os.path.isdir(d) else '-'} "
+        f"manifest={len(MANIFEST)} cwd={os.getcwd()} env SFX_DIR={os.environ.get('SFX_DIR')} MUSIC={os.environ.get('MUSIC')}")
 if missing: log("MISSING effects (no file): " + ", ".join(missing))
 if nolic: log("NO LICENSE ROW in audio/sfx/LICENSES.csv for: " + ", ".join(nolic))
 open("out/mix_report.txt", "w").write("\n".join(report) + "\n")

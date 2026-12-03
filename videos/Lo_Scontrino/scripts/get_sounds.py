@@ -19,15 +19,24 @@ LICENSE = "Mixkit Free License (https://mixkit.co/license/)"
 WM_UA = {"User-Agent": "LoScontrinoSoundFetcher/1.0 (one-off video sound mix; python urllib)"}
 OK_LIC = re.compile(r"^(cc0|cc-zero|public domain|pd|cc by \d|cc-by-\d|cc by-\d|cc-by \d)", re.I)
 # what to type into Wikimedia Commons search when Mixkit has nothing (all real recordings, CC0 / public domain / CC BY)
-Q = {"paper_slide": "paper sliding", "house_night": "room tone", "print_1": "receipt printer", "whoosh_in": "whoosh",
-     "knife_spread": "knife scraping", "paper_bag": "paper bag", "birds_day": "birds singing morning", "jacket": "clothes rustling",
-     "sock_toss": "cloth drop", "print_2": "receipt printer", "book_slide": "book on table", "newspaper": "newspaper page turning",
-     "book_close": "book closing", "whoosh_out": "whoosh", "clock_night": "clock ticking", "cloth_water": "water dripping",
-     "crowd_hall": "crowd murmur", "applause": "applause", "fridge_night": "refrigerator hum", "spoon_cup": "spoon stirring cup",
-     "door_slam": "door slam", "knock_soft": "knocking on door", "door_creak": "door creak", "msg_sent": "notification sound",
-     "phone_pick": "phone pick up", "print_3": "receipt printer", "sleep_breath": "breathing sleeping", "brush_jar": "brush water glass",
-     "marker": "marker writing", "print_total": "receipt printer", "print_long": "printer printing", "jacket_hook": "coat rustling",
-     "phone_vibrate": "phone vibrating", "counter_click": "mechanical counter click"}
+PR = ["receipt printer", "dot matrix printer", "printer", "cash register"]
+WH = ["whoosh", "swoosh", "swish"]
+CL = ["clothes rustling", "fabric rustle", "jacket", "cloth"]
+Q = {"paper_slide": ["paper sliding", "paper rustling", "paper"], "house_night": ["room tone", "night ambience", "quiet room"],
+     "print_1": PR, "print_2": PR, "print_3": PR, "print_total": PR, "print_long": ["printer printing", "printing"] + PR,
+     "whoosh_in": WH, "whoosh_out": WH, "knife_spread": ["spreading butter", "knife scraping", "knife"],
+     "paper_bag": ["paper bag", "crumpling paper", "paper"], "birds_day": ["birds singing", "birdsong", "birds"],
+     "jacket": CL, "jacket_hook": CL, "sock_toss": ["cloth drop", "fabric", "laundry"],
+     "book_slide": ["book table", "book slide", "book"], "newspaper": ["newspaper", "page turn", "turning pages"],
+     "book_close": ["book closing", "book close", "book"], "clock_night": ["clock ticking", "clock tick", "ticking"],
+     "cloth_water": ["water dripping", "dripping", "water drops"], "crowd_hall": ["crowd murmur", "crowd talking", "audience", "crowd"],
+     "applause": ["applause", "clapping"], "fridge_night": ["refrigerator", "fridge", "electric hum"],
+     "spoon_cup": ["spoon cup", "teaspoon", "stirring", "cup"], "door_slam": ["door slam", "door slamming", "door closing", "door"],
+     "knock_soft": ["knocking door", "door knock", "knock"], "door_creak": ["door creak", "creaking door", "door opening"],
+     "msg_sent": ["notification", "message", "bleep"], "phone_pick": ["mobile phone", "phone", "telephone"],
+     "sleep_breath": ["breathing", "sleeping", "breath"], "brush_jar": ["brush water glass", "glass water", "stirring water"],
+     "marker": ["marker writing", "pen writing", "writing"], "phone_vibrate": ["phone vibrating", "vibration", "vibrate"],
+     "counter_click": ["mechanical click", "click", "switch"]}
 MUSIC_Q = ["Gymnopedie piano", "Satie Gymnopedie", "Chopin Nocturne piano", "Clair de lune piano"]
 credits = []
 BAD = {"cartoon", "funny", "comic", "game", "arcade", "laser", "sci", "fi", "horror", "scream", "alarm", "explosion", "magic",
@@ -90,13 +99,21 @@ def get(url, binary=False):
     raise err
 
 
+MIXKIT = {"ok": True}
+
+
 def page(url):
+    if not MIXKIT["ok"]:
+        return ""
     if url not in _pages:
         try:
             _pages[url] = get(url)
         except Exception as e:
             print(f"   (could not open {url}: {e})")
             _pages[url] = ""
+        if ".mp3" not in _pages[url]:
+            print("   (Mixkit gives no sound links to this script: using Wikimedia Commons only)")
+            MIXKIT["ok"] = False
     return _pages[url]
 
 
@@ -177,10 +194,10 @@ def commons(query, want, lo, hi, used, max_mb):
         lic = meta.get("LicenseShortName", {}).get("value", "")
         if not OK_LIC.match(lic.strip()) or re.search(r"\b(sa|nc|nd)\b", lic, re.I):
             continue
-        if ii.get("size", 0) > max_mb * 1e6 or ii.get("url", "") in used:
+        if ii.get("size", 0) > max_mb * 1e6:
             continue
         tw = words(pg.get("title", ""))
-        sc = 3 * len(tw & w) - 4 * len(tw & BAD)
+        sc = 3 * len(tw & w) - 4 * len(tw & BAD) - (1 if ii.get("url") in used else 0)
         if sc > 0:
             artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()
             picks.append((sc, pg["title"], ii["url"], lic, artist, ii.get("descriptionurl", "")))
@@ -233,7 +250,10 @@ for c in cues:
     got = fetch(os.path.join(SFX, cid), [x for x in best(cands, want, used) if x[0] >= 3], 0.15, hi, used)
     lic = LICENSE
     if not got:
-        got = fetch_commons(os.path.join(SFX, cid), commons(Q[cid], want, 0.15, hi, used, 25), 0.15, hi, used)
+        for q in Q[cid]:
+            got = fetch_commons(os.path.join(SFX, cid), commons(q, want, 0.15, hi, used, 25), 0.15, hi, used)
+            if got:
+                break
         if got:
             got, lic = got[:4], got[4]
     if got:
@@ -271,6 +291,15 @@ with open(lic_path, "w", newline="") as f:
     wr.writeheader()
     for r in rows.values():
         wr.writerow({k: r.get(k, "") for k in wr.fieldnames})
+# list of what is where (full paths): the mixer reads this first
+man = {}
+for c in cues:
+    f = have(os.path.join(SFX, c["id"]))
+    if f: man[c["id"]] = os.path.abspath(f)
+f = have(os.path.join(MUS, "music"))
+if f: man["music"] = os.path.abspath(f)
+json.dump(man, open(os.path.join(SFX, "manifest.json"), "w"), indent=1)
+print(f"saved {len(man)} files listed in {os.path.abspath(os.path.join(SFX, 'manifest.json'))}")
 os.makedirs("out", exist_ok=True)
 open("out/CREDITS.txt", "w").write(("Sounds/music under CC BY (put these lines in the video description):\n" + "\n".join(credits) + "\n") if credits else "")
 print(f"\nsounds found: {len(cues) + 1 - len(missing)}/{len(cues) + 1}" + (f"   missing: {', '.join(missing)}" if missing else ""))

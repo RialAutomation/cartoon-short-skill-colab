@@ -42,3 +42,15 @@ cd .. && SHOT=hook,receipt,giacca,panini node scripts/stills.mjs out/look/full_ 
   them on the pod by itself (the user has no Claude on the pod: everything must run from one terminal paste).
 - `python3 scripts/mix_audio.py` -> `out/Lo_Scontrino_Ep1_1440x2560_mix.mp4` + `out/mix_report.txt`.
   `render_runpod.sh` runs it as step 7 when the sounds are there. The voice-only video is kept too.
+
+## Word-by-word subtitles (user request 2026-12-03, overrides "never burn captions" for this film)
+- `scripts/add_subs.sh` (step 8 of `render_runpod.sh`) -> `out/Lo_Scontrino_FINALE_sottotitoli.mp4` (sounds + subtitles).
+- Exact word timings on the pod: `scripts/align_mms.py` (torchaudio MMS_FA forced alignment of the known script, own venv,
+  CPU) -> `audio/voice/words.json`. Fallback, made here from the voice's loudness: `audio/voice/words_energy.json`
+  (`scripts/align_words.py`, about +-0.1-0.2 s). If the exact timings differ from the rough ones by a median > 0.3 s they are
+  thrown away.
+- Look (`scripts/make_subs.py` -> `out/subs.ass`): Inter ExtraBold 136 px (fonts/, OFL), white, thick black outline,
+  groups of up to 3 words at y=1880, each word appears as it is spoken (current word yellow), Mamma's line pink italic,
+  counts as digits (1.840, 6.212, 312 ...).
+- `render_runpod.sh` no longer re-renders when out/Lo_Scontrino_video.mp4 already has 1988 frames (FORCE_RENDER=1 to force).
+
