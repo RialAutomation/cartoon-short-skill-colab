@@ -15,7 +15,8 @@ echo "== scarico i suoni e la musica"
 python3 scripts/get_sounds.py 2>&1 | tee out/get_sounds_log.txt | grep -E "^(ok|MISS)|sounds found" || true
 echo "== mix"
 OUT=out/Lo_Scontrino_FINALE_con_suoni.mp4 python3 scripts/mix_audio.py > out/mix_log.txt 2>&1 || { tail -20 out/mix_log.txt; echo "ERRORE nel mix"; exit 1; }
-grep -E "effects placed|^music|final mix|MISSING" out/mix_log.txt
+grep -E "effects placed|^music|final mix|MISSING|skipped" out/mix_log.txt
+if grep -q "effects placed: 0/" out/mix_log.txt; then echo "ATTENZIONE: nessun effetto messo nel video (vedi out/mix_log.txt)"; fi
 [ -s out/CREDITS.txt ] && { echo; cat out/CREDITS.txt; }
 echo
 echo "FATTO -> $(pwd)/out/Lo_Scontrino_FINALE_con_suoni.mp4"

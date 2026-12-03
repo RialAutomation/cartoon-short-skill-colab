@@ -123,7 +123,7 @@ def items(src):
 
 def dur(path):
     try:
-        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                                     capture_output=True, text=True).stdout.strip())
     except Exception:
         return 0.0
@@ -209,7 +209,7 @@ def fetch_commons(dest_stem, picks, lo, hi, used):
 
 
 def have(stem):
-    return next((stem + e for e in (".mp3", ".wav", ".ogg", ".m4a") if os.path.exists(stem + e)), None)
+    return next((stem + e for e in (".mp3", ".wav", ".ogg", ".oga", ".opus", ".m4a", ".flac", ".aac", ".webm") if os.path.exists(stem + e)), None)
 
 
 lic_path = os.path.join(SFX, "LICENSES.csv")

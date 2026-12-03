@@ -34,7 +34,7 @@ SFX_DB = float(os.environ.get("SFX_DB", "-12"))
 BED_DB = SFX_DB - 12
 MUSIC_UNDER = float(os.environ.get("MUSIC_UNDER", "18"))  # dB under the voice (RMS while speaking)
 DUCK_DB = float(os.environ.get("DUCK_DB", "4"))
-EXTS = (".mp3", ".wav", ".ogg", ".m4a", ".flac", ".aac")
+EXTS = (".mp3", ".wav", ".ogg", ".oga", ".opus", ".m4a", ".flac", ".aac", ".webm")
 report = []
 
 
@@ -44,7 +44,8 @@ def log(s):
 
 
 def load(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+    # -map 0:a:0 -vn: downloaded mp3s often carry cover art; without this ffmpeg read the picture and the sound came out empty
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-map", "0:a:0", "-vn", "-sn", "-dn", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
 
@@ -92,7 +93,16 @@ for c in cues:
     if not p:
         missing.append(c["id"])
         continue
-    x = load(p)
+    try:
+        x = load(p)
+    except Exception as e:
+        log(f"  {c['id']}: could not read {p} ({e}), skipped")
+        missing.append(c["id"])
+        continue
+    if len(x) < SR // 20:
+        log(f"  {c['id']}: no sound inside {p}, skipped")
+        missing.append(c["id"])
+        continue
     if c["kind"] == "hit":  # cut silence at the start so the hit lands on its second
         loud = np.where(np.abs(x).max(axis=1) > 10 ** (-40 / 20) * max(np.abs(x).max(), 1e-9))[0]
         if len(loud): x = x[max(loud[0] - int(0.005 * SR), 0):]

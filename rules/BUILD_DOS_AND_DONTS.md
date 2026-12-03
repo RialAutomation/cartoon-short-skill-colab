@@ -250,3 +250,6 @@ DON'T
   peaking at -0.5 dBFS clips after AAC and the user hears it as "too loud and crackling".
 - (2026-12-03) The user runs RunPod from a bare terminal, with no assistant on the pod. Give ONE command to paste, with no
   token for a public repo. The command must download everything itself and print clearly what worked and what is missing.
+- (2026-12-03) When decoding downloaded audio with ffmpeg, always add `-map 0:a:0 -vn`. Mixkit and Pixabay mp3s carry
+  cover art, and without it ffmpeg reads the picture: every effect came out empty and the final had no sounds or music.
+  After a mix, check there is sound in a voice pause (RMS well above silence) before calling it done.
