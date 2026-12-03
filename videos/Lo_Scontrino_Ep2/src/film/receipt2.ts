@@ -122,7 +122,7 @@ export const makeReceipt = (): Receipt => {
     const reveal = { value: 0 }, mat = paperMat(tex, reveal);
     const back = new THREE.MeshStandardMaterial({ color: "#efe8d8", roughness: 0.9, emissive: new THREE.Color("#ffd9a0"), emissiveIntensity: 0.12, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     const geo = new THREE.BufferGeometry(), mesh = new THREE.Mesh(geo, mat), bmesh = new THREE.Mesh(geo, back);
-    mesh.receiveShadow = bmesh.receiveShadow = true; mesh.castShadow = bmesh.castShadow = true; group.add(mesh, bmesh);
+    mesh.receiveShadow = bmesh.receiveShadow = true; mesh.castShadow = bmesh.castShadow = false; group.add(mesh, bmesh);   // flat on the floor: no self-shadow (shadow acne shimmered on the GPU)
     pieces.push({ s0: p0 / PPM, s1: (p0 + h) / PPM, tex, mat, back, mesh, bmesh, reveal });
   }
   // counter decal for "×3.400" -> "×3.401"

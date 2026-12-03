@@ -18,3 +18,6 @@
 - 2026-12-03 19:40: stills approved ("it's perfect"). Sound made here: 45 Mixkit effects + Piano Reflections (gate
   20.2-62.2 and 69.7-end), audio/final_mix.m4a. Exact word timings (174 words) -> subs/subs.ass + 2 .srt. Pod scripts
   renamed for Ep. 2 (2176 frames). Preview sent: qc/sent/1940_anteprima_ep2_suoni_sottotitoli.mp4.
+- 2026-12-03 (after the pod render): user saw flicker at 3-5, 26-30, 48-50, 57-63 s. Fixed: sun shadow aimed once per shot,
+  receipt casts no shadow, point-light normalBias, bigger softer string-light bulbs, near-coplanar surfaces separated,
+  camera near/far 0.05/80. Re-render on the pod with FORCE_RENDER=1 (the old video is there).

@@ -330,5 +330,8 @@ The user should never have to point these out again. Any one of them = fix befor
 - (Lo scontrino 2026-12-03) A POD COMMAND THAT NEEDS A FILE THE NEW POD DOES NOT HAVE: the user pasted the finishing
   command on a fresh pod, and it failed because the rendered video was not on it. That was money spent for nothing. Before giving a pod command,
   say which files it needs and where they come from.
+- (Lo scontrino Ep. 2 2026-12-03) FLICKERING PARTS ON THE POD RENDER: crawling sun shadows (shadow camera re-aimed every
+  frame), shadow acne on flat floor props, tiny bright bulbs twinkling, surfaces a few mm apart. Fix list in
+  BUILD_DOS_AND_DONTS.md (2026-12-03 flicker); check the code for all five before giving the pod command.
 - BEFORE PUSHING STILLS: go through this whole NEVER SEND AGAIN list still by still and write in QC_NOTES.md, per still,
   "hands / body / facing / props / text / framing: OK" or what you fixed. A still that fails any line is not sent.

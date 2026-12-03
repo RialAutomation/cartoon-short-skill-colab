@@ -4,7 +4,7 @@
 import subprocess, sys, os, json
 import numpy as np
 src = sys.argv[1]; od = sys.argv[2] if len(sys.argv) > 2 else "out/flicker"; os.makedirs(od, exist_ok=True)
-w, h = [int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(",")]
+w, h = [int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().strip(",").split(",")[:2]]
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.int16); n = len(F); TH = 25
 rows = []

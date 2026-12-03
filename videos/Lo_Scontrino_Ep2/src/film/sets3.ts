@@ -98,12 +98,12 @@ export const buildRoom = (M: Models): Room => {
   const duvet = rbox(1.15, 0.09, 1.5, std("#6f8fa8", { roughness: 0.95, map: fabric("ls2_duvet", "#ffffff", "#203040") }), 0.05); duvet.position.set(AX + 1.62, 0.44, 2.3); duvet.castShadow = true; root.add(duvet);
   root.add(put(M, "furn/cabinet_small", AX + 0.35, 0, 0.3, { s: [0.45, 0.55, 0.42], tint: "#cfae86" }));
   root.add(put(M, "furn/lamp_table", AX + 0.35, 0.55, 0.3, { s: 0.38, tint: "#f6ead8" }));
-  const lamp = new THREE.PointLight("#ffb466", 4.6, 6, 1.4); lamp.position.set(AX + 0.35, 0.9, 0.36); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; root.add(lamp);
+  const lamp = new THREE.PointLight("#ffb466", 4.6, 6, 1.4); lamp.position.set(AX + 0.35, 0.9, 0.36); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; lamp.shadow.normalBias = 0.04; lamp.shadow.radius = 3;  root.add(lamp);
   const glow = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd49a").multiplyScalar(1.7) })); glow.position.copy(lamp.position); root.add(glow);
   const fill = new THREE.PointLight("#ffd8a8", 2.6, 6, 1.4); fill.position.set(AX - 0.7, 2.3, 2.0); root.add(fill);
   // a second warm lamp: string lights over the bed (warm storybook glow)
   for (let i = 0; i < 9; i++) { const k = i / 8, x = AX + 0.9 + k * 1.4, y = 2.15 - Math.sin(k * Math.PI) * 0.22;
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf86").multiplyScalar(2.0) })); b.position.set(x, y, 0.04); root.add(b); }
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf86").multiplyScalar(1.35) })); b.position.set(x, y, 0.05); root.add(b); }   // bigger + softer: tiny bright bulbs twinkled
   const sl = new THREE.PointLight("#ffbf78", 1.2, 3.5, 1.6); sl.position.set(AX + 1.6, 2.0, 0.4); root.add(sl);
   root.add(put(M, "furn/chair_B_wood", AX + 0.0, 0, 1.25, { s: 0.55, ry: 0.5, tint: "#e0c8a8" }));
   const jumper = rbox(0.42, 0.05, 0.32, std("#b8923e", { roughness: 0.95 }), 0.025); jumper.position.set(AX + 0.02, 0.5, 1.27); jumper.rotation.y = 0.5; root.add(jumper);
@@ -151,7 +151,7 @@ export const buildCar = (M: Models, tm: "night" | "day" = "night"): Car => {
   const at2 = asphalt().clone(); at2.needsUpdate = true; at2.wrapS = at2.wrapT = THREE.RepeatWrapping; at2.repeat.set(8, 12);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(24, 40), std("#ffffff", { map: at2, roughness: 0.9 })); road.rotation.x = -Math.PI / 2; road.position.set(CX + 2, 0, 0); road.receiveShadow = true; root.add(road);
   const pv = paving().clone(); pv.needsUpdate = true; pv.wrapS = pv.wrapT = THREE.RepeatWrapping; pv.repeat.set(1.5, 20);
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 40), std("#ffffff", { map: pv, roughness: 0.85 })); walk.rotation.x = -Math.PI / 2; walk.position.set(CX - 2.6, 0.14, 0); walk.receiveShadow = true; root.add(walk);
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(2.28, 40), std("#ffffff", { map: pv, roughness: 0.85 })); walk.rotation.x = -Math.PI / 2; walk.position.set(CX - 2.66, 0.14, 0); walk.receiveShadow = true; root.add(walk);
   const kerb = rbox(0.18, 0.15, 40, std("#a8a296", { roughness: 0.8 }), 0.03); kerb.position.set(CX - 1.42, 0.075, 0); root.add(kerb);
   // road markings (dashed centre line), soft
   for (let i = -8; i < 8; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.4), std("#d8d2c0", { roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); d.rotation.x = -Math.PI / 2; d.position.set(CX + 2.4, 0.02, i * 3); root.add(d); }
@@ -161,7 +161,7 @@ export const buildCar = (M: Models, tm: "night" | "day" = "night"): Car => {
   const roofM = std("#5a3a30", { roughness: 0.8 }); const roof = rbox(1.6, 0.25, 9.4, roofM, 0.05); roof.position.set(CX - 5.7, 6.05, -1.5); roof.rotation.z = -0.5; root.add(roof);
   const winLit = (y: number, z: number, lit: boolean) => {
     const fr = rbox(0.08, 1.15, 0.95, std("#efe6d6", { roughness: 0.6 }), 0.02); fr.position.set(CX - 5.98, y, z); root.add(fr);
-    const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshBasicMaterial({ color: new THREE.Color(lit ? "#ffcf86" : "#2a3448").multiplyScalar(lit ? 1.5 : 1) })); gl.position.set(CX - 5.93, y, z); gl.rotation.y = Math.PI / 2; root.add(gl);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshBasicMaterial({ color: new THREE.Color(lit ? "#ffcf86" : "#2a3448").multiplyScalar(lit ? 1.5 : 1) })); gl.position.set(CX - 5.95, y, z); gl.rotation.y = Math.PI / 2; root.add(gl);
     if (lit) { const L = new THREE.PointLight("#ffbf70", 1.6, 5, 1.6); L.position.set(CX - 5.4, y, z); root.add(L); }
   };
   winLit(4.3, 0.4, !day); winLit(4.3, -2.4, false); winLit(1.7, -2.4, !day);

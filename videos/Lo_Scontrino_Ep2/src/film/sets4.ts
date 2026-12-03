@@ -143,7 +143,7 @@ export const partyDecor = (root: THREE.Group, T: THREE.Vector3, top: number, KX0
   cake.position.set(T.x + 0.1, top, T.z); shadowAll(cake); root.add(cake);
   // string lights along the top of the back wall
   for (let i = 0; i < 22; i++) { const k = i / 21, x = KX0 - 2.4 + k * 4.8, y = 2.75 - Math.abs(Math.sin(k * Math.PI * 3)) * 0.2;
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(["#ffcf86", "#ffb0a0", "#a8e0ff"][i % 3]).multiplyScalar(2.0) })); b.position.set(x, y, 0.06); root.add(b); }
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(["#ffcf86", "#ffb0a0", "#a8e0ff"][i % 3]).multiplyScalar(1.35) })); b.position.set(x, y, 0.06); root.add(b); }
   return { balloons, cake, flames };
 };
 
@@ -193,7 +193,7 @@ export const studyCorner = (M: Models, root: THREE.Group, X0: number) => {
   const top = 0.75;
   root.add(put(M, "furn/book_set", D.x - 0.05, top, D.z - 0.3, { s: 0.32, ry: Math.PI / 2 }));
   root.add(put(M, "furn/lamp_table", D.x - 0.12, top, D.z + 0.4, { s: 0.3, tint: "#f6ead8" }));
-  const L = new THREE.PointLight("#ffb466", 2.4, 3.5, 1.5); L.position.set(D.x + 0.05, top + 0.36, D.z + 0.4); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.002; root.add(L);
+  const L = new THREE.PointLight("#ffb466", 2.4, 3.5, 1.5); L.position.set(D.x + 0.05, top + 0.36, D.z + 0.4); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.002; L.shadow.normalBias = 0.04; L.shadow.radius = 3;  root.add(L);
   const gl = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd49a").multiplyScalar(1.6) })); gl.position.copy(L.position); root.add(gl);
   // an open history book on the desk
   const page = tex("ls2_histbook", 512, 340, (g) => { g.fillStyle = "#f6f0e0"; g.fillRect(0, 0, 512, 340); g.fillStyle = "#2a2a30"; g.font = "bold 30px DejaVu Sans"; g.fillText("STORIA", 24, 44); g.font = "20px DejaVu Sans";

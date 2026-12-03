@@ -236,8 +236,8 @@ class Act {
 }
 
 class World {
-  scene = new THREE.Scene(); root = new THREE.Group(); cam = new THREE.PerspectiveCamera(50, 1440 / 2560, 0.02, 200);
-  kind: Kind; sun: THREE.DirectionalLight; sunDir: V3; keyPos = V(0, 2, 2); fixedKey?: V3; dot: THREE.Texture; bloom: number;
+  scene = new THREE.Scene(); root = new THREE.Group(); cam = new THREE.PerspectiveCamera(50, 1440 / 2560, 0.05, 80);
+  kind: Kind; sunSet = false; sun: THREE.DirectionalLight; sunDir: V3; keyPos = V(0, 2, 2); fixedKey?: V3; dot: THREE.Texture; bloom: number;
   constructor(kind: Kind, sunDir = V(0.15, 0.7, -0.7)) {
     this.kind = kind; this.sunDir = sunDir.clone().normalize(); this.dot = softDot();
     const night = kind === "night";
@@ -245,15 +245,15 @@ class World {
     this.root.add(new THREE.HemisphereLight(night ? "#ffe2c4" : "#fff4e6", night ? "#3a2e28" : "#b49a7c", night ? 0.55 : kind === "stage" ? 1.0 : 1.15));
     this.root.add(new THREE.AmbientLight("#fff2e2", night ? 0.12 : 0.3));
     const sun = new THREE.DirectionalLight(kind === "stage" ? "#ffe8c8" : "#fff0d8", night ? 0 : kind === "stage" ? 1.7 : 2.1); sun.castShadow = !night; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
-    const sc = sun.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; sc.near = 0.5; sc.far = 40; this.root.add(sun); this.root.add(sun.target); this.sun = sun;
+    const sc = sun.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 0.5; sc.far = 40; this.root.add(sun); this.root.add(sun.target); this.sun = sun;
     this.cam.layers.enable(NOINK);
     this.bloom = night ? 0.85 : kind === "stage" ? 0.45 : 0.35;
   }
   act(o: Outfit, seed: number, s = CAST) { return new Act(this, o, seed, s); }
   /** place the camera and aim the sun / key light */
   shoot(c: CK) {
-    const cam = this.cam; cam.fov = c.f; cam.aspect = 1440 / 2560; cam.near = 0.02; cam.far = 200; cam.position.copy(c.p); cam.up.set(0, 1, 0); cam.lookAt(c.l); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    if (this.kind !== "night") { this.sun.target.position.copy(c.l); this.sun.position.copy(c.l).addScaledVector(this.sunDir, 14); this.sun.target.updateMatrixWorld(); }
+    const cam = this.cam; cam.fov = c.f; cam.aspect = 1440 / 2560; cam.near = 0.05; cam.far = 80; cam.position.copy(c.p); cam.up.set(0, 1, 0); cam.lookAt(c.l); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    if (this.kind !== "night" && !this.sunSet) { this.sunSet = true; this.sun.target.position.copy(c.l); this.sun.position.copy(c.l).addScaledVector(this.sunDir, 14); this.sun.target.updateMatrixWorld(); }   // aimed once per shot: a fixed shadow grid does not shimmer
     this.keyPos.copy(this.fixedKey ?? c.l.clone().addScaledVector(this.sunDir, 3).add(V(0, 1, 0)));
   }
   dispose() {

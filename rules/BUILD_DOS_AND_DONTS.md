@@ -258,3 +258,13 @@ DON'T
   so the pod only runs ffmpeg. Never give a pod command that expects a file the pod may not have: a new pod is
   empty, so the rendered video is not there. Say first where the file must be, or tell the user to skip the pod when
   their own editor (Premiere) can do the step.
+- (2026-12-03, Lo scontrino Ep. 2: "ci sono delle parti del video dove sfarfalla", at 3-5 s, 26-30 s, 48-50 s, 57-63 s)
+  Flicker that only shows on the pod's GPU. Causes and fixes, apply in every build:
+  1. The sun's shadow camera re-aimed at the camera target EVERY frame: shadow edges crawl as the camera moves. Aim it ONCE
+     per shot (big enough box, e.g. +-7 m).
+  2. Flat things lying on a surface (the receipt on the floor) casting shadows on themselves: shadow acne that buzzes in
+     motion. Flat floor props: castShadow = false. Point lights with shadows: normalBias ~0.04, radius ~3.
+  3. Tiny very bright bulbs (string lights, 2 cm, x2 brightness) twinkle as they move across pixels: >= 3.5 cm, softer.
+  4. Surfaces 1-4 mm apart (books on desks, road markings, box inside, glass on its frame, pavement under the kerb):
+     >= 6-8 mm apart, or don't overlap; road markings get polygonOffset. Camera near 0.05 / far 80, not 0.02 / 200.
+  5. The local CPU renderer does NOT show GPU flicker: check these points in the code before every pod render.
