@@ -78,7 +78,7 @@ const paperMat = (tex: THREE.Texture, reveal: { value: number }) => {
       `#ifdef USE_MAP
         vec4 sampledDiffuseColor = texture2D( map, vMapUv );
         float pr = step( vMapUv.y, uReveal );
-        vec3 blank = max( sampledDiffuseColor.rgb, uPaper * 0.93 );
+        vec3 blank = uPaper * 0.97;
         sampledDiffuseColor.rgb = mix( blank, sampledDiffuseColor.rgb, pr );
         diffuseColor *= sampledDiffuseColor;
       #endif`).replace("#include <emissivemap_fragment>", "totalEmissiveRadiance *= diffuseColor.rgb;");
@@ -99,7 +99,7 @@ export type Receipt = {
 };
 
 /** centreline on the hall floor, as a function of arc length u from the door gap (u < 0 = outside under the door) */
-const DOOR_Z = -0.06;
+const DOOR_Z = -0.06, LEAD = 0.2;
 const floorAt = (u: number): THREE.Vector3 => {
   if (u <= 0) return new THREE.Vector3(0, 0.003, DOOR_Z + u);   // straight back under the door, out onto the porch
   // in the hall: runs toward +z with a gentle S-bend, then a long sweep toward the right wall
@@ -124,7 +124,7 @@ export const makeReceipt = (): Receipt => {
   // counter decal for "×6.212" -> "×6.213"
   const cl = lines.find((l) => l.counter)!, cc = document.createElement("canvas"); cc.width = 512; cc.height = 128;
   const ctex = new THREE.CanvasTexture(cc); ctex.colorSpace = THREE.SRGBColorSpace; ctex.anisotropy = 16;
-  const cmat = new THREE.MeshStandardMaterial({ map: ctex, transparent: true, roughness: 0.8, emissive: new THREE.Color("#ffd9a0"), emissiveIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, depthWrite: false });
+  const cmat = new THREE.MeshStandardMaterial({ map: ctex, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, depthWrite: false });
   const cw = 512 / PPM * 1.0, ch = 128 / PPM, cmesh = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), cmat); group.add(cmesh);
   let lastCounter = "";
   const drawCounter = (n: number, tick: number) => {
@@ -142,7 +142,7 @@ export const makeReceipt = (): Receipt => {
   let curSlide = 1;
   const posOn = (s: number, slide: number) => {
     // paper top (s = 0) sits at the door gap when fully in; while sliding, everything is shifted back under the door
-    const u = s - (1 - slide) * lengthM;
+    const u = s + LEAD - (1 - slide) * (lengthM + LEAD);   // fully in: the top lies LEAD m inside the hall
     const lead = lengthM - s;   // distance from the loose (bottom) end
     const P = floorAt(u);
     if (lead < 0.14 && u > 0) {   // the loose end curls up and back over itself

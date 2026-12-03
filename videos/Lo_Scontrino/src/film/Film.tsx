@@ -58,6 +58,8 @@ const camAt = (K: CK[], t: number) => {
   const a = K[i], b = K[i + 1], dt = b.t - a.t, s = (t - a.t) / dt;
   const tan = (j: number, get: (k: CK) => V3) => {
     const n = K.length;
+    const still = (x: number, y: number) => get(K[x]).distanceTo(get(K[y])) < 0.1;
+    if ((j > 0 && still(j - 1, j)) || (j < n - 1 && still(j, j + 1))) return new THREE.Vector3();
     if (j === 0) return get(K[1]).clone().sub(get(K[0])).divideScalar(K[1].t - K[0].t).multiplyScalar(0.5);
     if (j === n - 1) return get(K[n - 1]).clone().sub(get(K[n - 2])).divideScalar(K[n - 1].t - K[n - 2].t).multiplyScalar(0.5);
     return get(K[j + 1]).clone().sub(get(K[j - 1])).divideScalar(K[j + 1].t - K[j - 1].t);
@@ -218,10 +220,10 @@ const nightBedroom = (M: Models) => {
 const nightHall = (M: Models) => {
   const w = new World("night"); const hall = buildHall(M, "night"); w.root.add(hall.root);
   const porch = new THREE.PointLight("#ffc47e", 0.35, 1.2, 2); porch.position.set(0, 0.05, 0.1); w.root.add(porch);
-  hall.gapPool.visible = false; w.bloom = 0.45;
+  hall.gapPool.visible = false; w.bloom = 0.45; porch.visible = false;
   const R = makeReceipt(); w.root.add(R.group); w.fixedKey = hall.lamp.position.clone();
   const jacket = hall.root.children.find((o) => Math.abs(o.position.x + 1.2) < 1e-3 && Math.abs(o.position.y - 1.42) < 1e-3)!;
-  return { w, hall, R, jacket };
+  return { w, hall, R, jacket, porch };
 };
 const counterTick = (t: number) => ss(64.35, 64.8, t);
 
@@ -231,14 +233,14 @@ type Shot = { id: string; t0: number; t1: number; make: (M: Models) => { w: Worl
 const SHOTS: Shot[] = [
   // S1 0-6.6: the receipt slides in under the glowing door; pull back to YOU (pyjamas) crouching to it; down onto MAMMA; into "Panini"
   { id: "s1_door", t0: 0, t1: 6.6, make: (M) => {
-    const { w, R, hall } = nightHall(M), you = w.act(ADULT, 5);
+    const { w, R, hall, porch } = nightHall(M), you = w.act(ADULT, 5);
     const sH = sMid("head"), sP = sMid("panini");
-    const K = [ck(0, V(0.3, 0.34, 1.75), V(0, 0.02, 0.4), 50), ck(1.5, V(0.32, 0.36, 1.45), V(0, 0.03, 0.35), 50), ck(2.8, V(0.75, 1.42, 5.0), V(0.28, 0.82, 0.75), 50),
+    const K = [ck(0, V(0.22, 0.62, 1.45), V(0, 0.0, 0.3), 50), ck(1.5, V(0.24, 0.6, 1.2), V(0, 0.0, 0.25), 50), ck(2.8, V(0.75, 1.42, 5.0), V(0.28, 0.82, 0.75), 50),
       ck(3.5, V(0.68, 1.36, 4.6), V(0.26, 0.74, 0.7), 50), ck(3.95, V(0.25, 0.9, 1.5), V(0.04, 0.1, 0.3), 47), rcam(R, 4.5, sH, 0.5, 70), rcam(R, 5.4, sP - 0.01, 0.5, 66), rcam(R, 6.6, sP, 0.32, 70)];
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
-      R.update(lerp(0.32, 1, 1 - Math.pow(1 - clamp01(t / 2.6), 2)), revealAt(t), 2, 0);
-      hall.gapPool.visible = t < 3.6; (hall.gapPool.material as THREE.MeshBasicMaterial).opacity = 0.28 * (1 - ss(2.6, 3.6, t)); w.bloom = t < 3.6 ? 0.85 : 0.45;
+      R.update(lerp(0.55, 1, 1 - Math.pow(1 - clamp01(t / 2.6), 2)), revealAt(t), 2, 0);
+      hall.gapPool.visible = porch.visible = t < 3.6; (hall.gapPool.material as THREE.MeshBasicMaterial).opacity = 0.28 * (1 - ss(2.6, 3.6, t)); w.bloom = t < 3.6 ? 0.85 : 0.45;
       const pos = V(0.55, 0, 1.15), crouch = ss(2.4, 2.9, t), toPaper = dirTo(pos, R.at(0.95));
       you.go(t, { pos, heading: toPaper, o: { mode: "stand", expr: t < 2.6 ? "puzzled" : "awe", crouch: crouch * 0.9, xk: "" }, reach: t > 2.95 ? [{ side: "l", pt: R.at(1.0, 0, 0.05) }] : undefined });
     } };
@@ -311,7 +313,7 @@ const SHOTS: Shot[] = [
   { id: "s5_firme", t0: 16.2, t1: 20.8, make: (M) => {
     const w = new World("night"), kit = buildKitchen(M, "eve"); w.root.add(kit.root); const S = kit.spots, T = S.table; w.fixedKey = kit.pendant.position.clone();
     const mom = w.act(MAMMA, 3), kid = w.act(KID, 9, CAST * 0.74), papa = w.act(PAPA, 11);
-    const K = [ck(16.2, V(KX + 0.12, 1.25, 7.9), V(KX + 0.12, 0.95, 2.2), 50), ck(20.8, V(KX + 0.1, 1.2, 7.2), V(KX + 0.1, 0.93, 2.2), 50)];
+    const K = [ck(16.2, V(KX + 0.02, 1.25, 7.9), V(KX + 0.02, 0.95, 2.2), 50), ck(20.8, V(KX + 0.0, 1.2, 7.3), V(KX + 0.0, 0.93, 2.2), 50)];
     const kidSpot = V(KX - 0.02, 0, 2.78), papaPos = V(T.x + 0.7, 0, T.z + 0.32);
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
@@ -319,7 +321,7 @@ const SHOTS: Shot[] = [
       let mh = dirTo(S.mom, kidSpot), mexpr: Expr = "smile";
       if (on(t, 17.45, 18.55)) { mh = V(0.2, 0, 1); mexpr = "firm"; }
       if (on(t, 18.55, 19.25)) { mh = dirTo(S.mom, kidSpot); mexpr = "sly"; }
-      if (on(t, 19.25, 19.75)) { mh = dirTo(S.mom, papaPos); mexpr = "sly"; }
+      if (on(t, 19.25, 19.75)) { mh = V(1, 0, 0.6); mexpr = "sly"; }
       if (t >= 19.75) { mh = dirTo(S.mom, kidSpot); mexpr = "smile_closed"; }
       mom.go(t, { pos: S.mom, heading: mh, o: { mode: "stand", expr: mexpr, rig: hasDiary ? X.holdRig(0.5, 0.7) : undefined, extra: hasDiary ? (closed ? X.diaryClosed : X.diary) : undefined, xk: hasDiary ? (closed ? "dc" : "do") : "" },
         reach: t >= 20.2 ? undefined : undefined });
@@ -402,7 +404,7 @@ const SHOTS: Shot[] = [
   { id: "s10_porta", t0: 36.6, t1: 41.2, make: (M) => {
     const w = new World("night"), hall = buildHall(M, "eve"); w.root.add(hall.root); w.fixedKey = hall.lamp.position.clone();
     const teen = w.act(TEEN, 7, CAST * 0.92), mom = w.act(MAMMA, 3);
-    const K = [ck(36.6, V(-0.15, 1.38, 7.0), V(-1.15, 1.02, 3.45), 54), ck(41.2, V(-0.3, 1.32, 6.4), V(-1.2, 1.02, 3.45), 54)];
+    const K = [ck(36.6, V(-0.15, 1.38, 7.0), V(-1.15, 1.02, 3.45), 54), ck(41.2, V(-0.15, 1.34, 6.7), V(-1.0, 1.02, 3.6), 54)];
     const momStop = V(-0.72, 0, 4.25), knock = V(-1.78, 1.15, 3.5), toCam = V(0.35, 0, 1);
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
@@ -410,9 +412,9 @@ const SHOTS: Shot[] = [
       if (t < 37.95) { const m = walk(t, 36.6, 37.95, [[-0.15, 4.7], [-1.3, 3.45], [-2.4, 3.4]], 1.15);
         teen.go(t, { pos: m.pos, vel: m.vel, o: { mode: "stroll", phase: m.phase, expr: "angry", xk: "" } }); }
       else if (t > 39.4) { const tp = V(-1.62, 0, 3.38);
-        teen.go(t, { pos: tp, heading: V(0.7, 0, 1), o: { mode: "stand", expr: t < 40.3 ? "worried" : "smile_closed", xk: "" }, reach: on(t, 40.05, 40.7) ? [{ side: "r", pt: momStop.clone().add(V(-0.25, 0.95, 0)) }] : undefined }); }
+        teen.go(t, { pos: tp, heading: V(0.7, 0, 1), o: { mode: "stand", expr: t < 40.3 ? "worried" : "smile_closed", xk: "" }, reach: on(t, 40.05, 40.7) ? [{ side: "r", pt: V(-0.75, 0.95, 3.95) }] : undefined }); }
       else teen.hide();
-      const m = walk(t, 36.9, 38.05, [[1.0, 5.1], [momStop.x, momStop.z]], 1.2);
+      const m = t < 39.4 ? walk(t, 36.9, 38.05, [[1.0, 5.1], [momStop.x, momStop.z]], 1.2) : walk(t, 39.4, 39.9, [[momStop.x, momStop.z], [-0.5, 3.95]], 1.2);
       let h = m.moving ? undefined : toCam, expr: Expr = "smile", reach: Reach[] | undefined, rig: FrontOpts["rig"] = X.holdRig(0.62, 0.75), extra: FrontOpts["extra"] = X.cookies, xk = "ck";
       if (t > 37.6) expr = "worried";
       if (on(t, 38.95, 39.4)) { rig = undefined; extra = X.cookies; reach = [{ side: "l", pt: knock.clone().add(V(0, Math.floor(t / 0.15) % 2 ? 0.04 : 0, 0)) }]; xk = "ck1"; }
@@ -424,10 +426,10 @@ const SHOTS: Shot[] = [
   { id: "s11_arrivato", t0: 41.0, t1: 46.6, make: (M) => {
     const w = new World("night"), kit = buildKitchen(M, "night"); w.root.add(kit.root); const S = kit.spots, T = S.table; w.fixedKey = kit.pendant.position.clone();
     w.root.add(put(M, "furn/chair_A_wood", T.x - 0.98, 0, T.z + 0.1, { s: 0.6, ry: Math.PI / 2, tint: "#e0c8a8" }));
-    const ph = makePhone(), phPos = V(T.x - 0.32, 0.725, T.z + 0.2); ph.grp.position.copy(phPos); ph.grp.rotation.y = -0.12; w.root.add(ph.grp);
+    const ph = makePhone(), phPos = V(T.x - 0.42, 0.725, T.z + 0.34); ph.grp.position.copy(phPos); ph.grp.rotation.y = -0.12; w.root.add(ph.grp);
     const mom = w.act(MAMMA_OLD, 4, CAST * 0.98), pos = V(T.x - 0.98, 0, T.z + 0.42);
-    const K = [ck(41.0, phPos.clone().add(V(0.02, 0.33, 0.16)), phPos.clone().add(V(0, 0, -0.005)), 40), ck(42.5, phPos.clone().add(V(0.01, 0.29, 0.13)), phPos.clone().add(V(0, 0, -0.005)), 40),
-      ck(44.0, V(KX - 0.3, 1.25, 6.0), V(KX - 0.55, 0.88, 2.3), 48), ck(46.6, V(KX - 0.35, 1.2, 5.4), V(KX - 0.6, 0.88, 2.3), 48)];
+    const K = [ck(41.0, phPos.clone().add(V(0.01, 0.27, 0.11)), phPos.clone().add(V(0, 0, -0.005)), 40), ck(42.5, phPos.clone().add(V(0.01, 0.245, 0.1)), phPos.clone().add(V(0, 0, -0.005)), 40),
+      ck(44.0, V(KX - 0.5, 1.25, 6.0), V(KX - 0.72, 0.88, 2.3), 48), ck(46.6, V(KX - 0.55, 1.2, 5.4), V(KX - 0.78, 0.88, 2.3), 48)];
     let drawn = -1;
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
@@ -438,7 +440,7 @@ const SHOTS: Shot[] = [
       if (holding) o = { ...o, rig: X.lookRig, extra: X.phoneHeld, xk: "phh", headTilt: Math.floor(t / 0.35) % 2 ? 3 : 0 };
       if (on(t, 45.5, 46.0)) heading = V(-0.2, 0, 1);
       if (t >= 46.0) reach = [{ side: "l", pt: pos.clone().add(V(-0.05, 1.45, 0.08)) }];
-      mom.go(t, { pos, heading, o, reach });
+      if (t < 42.6) mom.hide(); else mom.go(t, { pos, heading, o, reach });   // her card would cut across the phone close-up
     } };
   } },
   // S12 46.3-49.2 the receipt's right column: no euro anywhere; "PAGATO CON: sonno"
@@ -454,8 +456,8 @@ const SHOTS: Shot[] = [
     const K = [ck(48.9, V(BX - 0.25, 1.18, 5.1), V(BX - 0.3, 0.72, 0.85), 48), ck(50.5, V(BX - 0.3, 1.12, 4.7), V(BX - 0.3, 0.7, 0.85), 48)];
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
-      kid.go(t, { pos: kidPos, heading: V(0.3, 0, 1), o: { mode: "sit", expr: "neutral", blink: 1, headTilt: -8, xk: "" } });
-      mom.go(t, { pos: momPos, heading: V(-1, 0, 0.3), o: { mode: "sit", seat, expr: "neutral", blink: 1, headTilt: t < 49.7 ? 10 : 18, tilt: t < 49.7 ? 2 : 4, xk: "" } });
+      kid.go(t, { pos: kidPos, heading: V(0.3, 0, 1), o: { mode: "sit", expr: "smile_closed", headTilt: -8, xk: "" } });
+      mom.go(t, { pos: momPos, heading: V(-1, 0, 0.3), o: { mode: "sit", seat, expr: "smile_closed", headTilt: t < 49.7 ? 10 : 18, tilt: t < 49.7 ? 2 : 4, xk: "" } });
     } };
   } },
   // S14 50.3-56.6 KITCHEN (day): the unfinished painting; then the calendar, summer crossed out again
@@ -470,7 +472,7 @@ const SHOTS: Shot[] = [
       return [p, V(C.x + 0.02, C.y + 0.28 - (p[1] / 720) * 0.56, C.z + 0.2 - (p[0] / 512) * 0.4)]; };
     let drawnK = -1;
     const easelSpot = V(E.x + 1.0, 0, E.z + 0.65), calSpot = V(C.x + 0.68, 0, C.z - 0.7), jar = V(E.x + 0.55, 0.5, E.z + 0.25);
-    const K = [ck(50.3, V(KX - 0.45, 1.32, 5.4), V(KX - 1.45, 1.0, 1.7), 56), ck(52.6, V(KX - 0.5, 1.3, 5.2), V(KX - 1.5, 1.0, 1.8), 56),
+    const K = [ck(50.3, V(KX - 0.95, 1.32, 5.4), V(KX - 1.62, 1.0, 1.6), 56), ck(52.6, V(KX - 1.0, 1.3, 5.2), V(KX - 1.66, 1.0, 1.7), 56),
       ck(54.0, V(KX - 0.15, 1.42, 5.0), V(KX - 1.95, 1.22, 2.75), 58), ck(56.6, V(KX - 0.25, 1.4, 4.7), V(KX - 2.0, 1.22, 2.75), 58)];
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
@@ -498,9 +500,9 @@ const SHOTS: Shot[] = [
     const ph = makePhone(), phPos = V(1.02, 0.785, 0.47); ph.grp.position.copy(phPos); ph.grp.rotation.y = 0.15; w.root.add(ph.grp);
     const sT = sMid("totale"), sN = sMid("nonpagato"), sG = sMid("giacca") + 0.008;
     const K = [rcam(R, 56.4, sT - 0.03, 0.5, 62), rcam(R, 58.2, sT, 0.4, 64), rcam(R, 59.7, sN + 0.01, 0.46, 62), rcam(R, 60.6, sN + 0.03, 0.42, 64),
-      ck(61.5, V(0.3, 1.5, 5.0), V(-0.55, 1.1, 1.0), 50), ck(62.2, V(0.25, 1.45, 4.7), V(-0.6, 1.1, 0.9), 50),
+      ck(61.5, V(-0.1, 1.55, 5.2), V(-0.8, 1.25, 1.0), 54), ck(62.2, V(-0.15, 1.5, 4.9), V(-0.85, 1.25, 0.9), 54),
       ck(62.85, phPos.clone().add(V(-0.08, 0.31, 0.26)), phPos.clone().add(V(0, 0, -0.01)), 42), ck(63.6, phPos.clone().add(V(-0.07, 0.28, 0.23)), phPos.clone().add(V(0, 0, -0.01)), 42),
-      rcam(R, 64.3, sG, 0.36, 64, 0.22), rcam(R, DURATION_S + 0.5, sG, 0.31, 66, 0.22)];
+      rcam(R, 64.3, sG, 0.42, 64, 0), rcam(R, DURATION_S + 0.5, sG, 0.37, 66, 0)];
     let drawn = -1;
     return { w, frame: (t) => {
       w.shoot(camAt(K, t));
