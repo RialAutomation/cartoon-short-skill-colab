@@ -12,3 +12,6 @@
   lit windows; a cartoon car scaled 1.5x so the big heads fit the windscreen), the chat with "Fra" (0:07 voice message).
   Sent: qc/sent/1851_look_*.jpg. Waiting for approval before building every shot.
   Kenney car kit rejected (toy/boxy cars, against the rules) -> car built by hand.
+- 2026-12-03 19:36: look test approved ("it's okkk"). All 22 shots built (sets4.ts: classroom, pizza, party, scooter,
+  study corner + June calendar, suitcase; daytime street). 40 stills sent (qc/sent/1936_stills_*.jpg), QC in QC_NOTES.md.
+  Waiting for the user's OK on the stills; then sound + music + subtitles here, then the pod render.

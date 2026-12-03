@@ -8,7 +8,7 @@ import { ctex } from "../common/paint";
 // ------------------------------------------------------------------ YOUR ROOM (adult) ----------
 /** centred at (AX, 0, 0): back wall z = 0 (wardrobe left, window right), bed along the right wall, nightstand + lamp */
 export const AX = 90;
-export type Room = { root: THREE.Group; lamp: THREE.PointLight; spots: { wardrobe: THREE.Vector3; front: THREE.Vector3; paperTop: THREE.Vector3; bedEdge: THREE.Vector3 }; doors: THREE.Group[] };
+export type Room = { X0: number; root: THREE.Group; lamp: THREE.PointLight; spots: { wardrobe: THREE.Vector3; front: THREE.Vector3; paperTop: THREE.Vector3; bedEdge: THREE.Vector3 }; doors: THREE.Group[] };
 
 /** soft knit / fabric textures (low contrast) */
 const fabric = (key: string, base: string, line: string) => ctex(key, 256, 256, (g, r) => {
@@ -114,13 +114,13 @@ export const buildRoom = (M: Models): Room => {
   // ceiling lamp (off), a backpack against the wardrobe
   const pack = rbox(0.3, 0.38, 0.16, std("#41566e", { roughness: 0.9 }), 0.06); pack.position.set(AX - 0.22, 0.19, 0.5); pack.rotation.y = -0.3; root.add(pack);
   const spots = { wardrobe: WC.clone(), front: V(WC.x + 0.05, 0, WC.z + 0.85), paperTop: V(WC.x + 0.1, 0.003, WC.z + 0.7), bedEdge: V(AX + 1.05, 0, 2.0) };
-  return { root, lamp, spots, doors };
+  return { X0, root, lamp, spots, doors };
 };
 
 // ------------------------------------------------------------------ THE CAR UNDER YOUR HOUSE ----------
 /** street at (CX, 0, 0): the car parked facing +z at the kerb, your house on the left behind, an orange street lamp right */
 export const CX = 120;
-export type Car = { root: THREE.Group; lampPos: THREE.Vector3; seats: { driver: THREE.Vector3; passenger: THREE.Vector3; seatY: number; hip: number }; clock: { tex: THREE.CanvasTexture; draw: (txt: string) => void; pos: THREE.Vector3 }; carPos: THREE.Vector3 };
+export type Car = { car: THREE.Group; root: THREE.Group; lampPos: THREE.Vector3; seats: { driver: THREE.Vector3; passenger: THREE.Vector3; seatY: number; hip: number }; clock: { tex: THREE.CanvasTexture; draw: (txt: string) => void; pos: THREE.Vector3 }; carPos: THREE.Vector3 };
 const asphalt = () => ctex("ls2_asphalt", 512, 512, (g, r) => { g.fillStyle = "#3c3c42"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 2600; i++) { const v = 40 + r() * 50; g.fillStyle = `rgba(${v},${v},${v + 6},${0.35 + r() * 0.4})`; g.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2 + r() * 3); } });
 const paving = () => ctex("ls2_paving", 512, 512, (g, r) => { g.fillStyle = "#8c8478"; g.fillRect(0, 0, 512, 512);
@@ -135,8 +135,18 @@ const extrudeX = (shape: THREE.Shape, width: number, bevel: number, mat: THREE.M
   geo.translate(0, 0, -(width - 2 * bevel) / 2); const m = new THREE.Mesh(geo, mat); m.rotation.y = Math.PI / 2; m.castShadow = true; m.receiveShadow = true; return m;   // shape x -> world -z ... fixed below
 };
 
-export const buildCar = (M: Models): Car => {
-  const root = new THREE.Group();
+const daySky = (key: string) => ctex(key, 1024, 1024, (g, r) => {
+  const sk = g.createLinearGradient(0, 0, 0, 760); sk.addColorStop(0, "#5f9ad6"); sk.addColorStop(1, "#d4e6f0"); g.fillStyle = sk; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 6; i++) { const x = r() * 1024, y = 80 + r() * 260; g.fillStyle = "rgba(255,255,255,0.88)"; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(x + k * 34 - 60, y + Math.sin(k) * 10, 52, 30, 0, 0, 7); g.fill(); } }
+  for (let i = 0; i < 5; i++) { const x = i * 220 - 40 + r() * 40, w = 180 + r() * 40, top = 560 + r() * 80;
+    g.fillStyle = ["#e4cfa8", "#d9b8a0", "#efe0c0"][i % 3]; g.fillRect(x, top, w, 1024 - top);
+    g.fillStyle = "#b4583e"; g.beginPath(); g.moveTo(x - 14, top + 4); g.lineTo(x + w / 2, top - 70); g.lineTo(x + w + 14, top + 4); g.fill();
+    for (let k = 0; k < 2; k++) for (let j = 0; j < 2; j++) { g.fillStyle = "#8fb0c8"; g.fillRect(x + 30 + k * (w - 90), top + 50 + j * 110, 30, 44); } }
+  for (let i = 0; i < 30; i++) { g.fillStyle = ["#4f8a46", "#5d9a50", "#477e40"][i % 3]; g.beginPath(); g.ellipse(i * 36, 900 + r() * 30, 50, 60, 0, 0, 7); g.fill(); }
+});
+
+export const buildCar = (M: Models, tm: "night" | "day" = "night"): Car => {
+  const root = new THREE.Group(), day = tm === "day";
   // ground: road + kerb + pavement + the front garden wall of your house
   const at2 = asphalt().clone(); at2.needsUpdate = true; at2.wrapS = at2.wrapT = THREE.RepeatWrapping; at2.repeat.set(8, 12);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(24, 40), std("#ffffff", { map: at2, roughness: 0.9 })); road.rotation.x = -Math.PI / 2; road.position.set(CX + 2, 0, 0); road.receiveShadow = true; root.add(road);
@@ -154,10 +164,10 @@ export const buildCar = (M: Models): Car => {
     const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshBasicMaterial({ color: new THREE.Color(lit ? "#ffcf86" : "#2a3448").multiplyScalar(lit ? 1.5 : 1) })); gl.position.set(CX - 5.93, y, z); gl.rotation.y = Math.PI / 2; root.add(gl);
     if (lit) { const L = new THREE.PointLight("#ffbf70", 1.6, 5, 1.6); L.position.set(CX - 5.4, y, z); root.add(L); }
   };
-  winLit(4.3, 0.4, true); winLit(4.3, -2.4, false); winLit(1.7, -2.4, true);
+  winLit(4.3, 0.4, !day); winLit(4.3, -2.4, false); winLit(1.7, -2.4, !day);
   const door = rbox(0.1, 2.1, 1.0, std("#4e7a64", { roughness: 0.6 }), 0.03); door.position.set(CX - 5.96, 1.05, 0.7); root.add(door);
-  const porchL = new THREE.PointLight("#ffc47e", 1.4, 4, 1.6); porchL.position.set(CX - 5.6, 2.45, 1.45); root.add(porchL);
-  const porchG = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd49a").multiplyScalar(1.8) })); porchG.position.set(CX - 5.9, 2.45, 1.45); root.add(porchG);
+  const porchL = new THREE.PointLight("#ffc47e", day ? 0 : 1.4, 4, 1.6); porchL.position.set(CX - 5.6, 2.45, 1.45); root.add(porchL);
+  const porchG = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd49a").multiplyScalar(day ? 0.9 : 1.8) })); porchG.position.set(CX - 5.9, 2.45, 1.45); root.add(porchG);
   const gw = rbox(0.3, 0.6, 9, std("#b9a888", { roughness: 0.9 }), 0.04); gw.position.set(CX - 3.95, 0.3 + 0.14, -1.5); root.add(gw);
   for (let i = 0; i < 18; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.42 + (i % 3) * 0.06, 14, 10), std(["#2f4a34", "#365238", "#2a4430"][i % 3], { roughness: 0.95 })); h.position.set(CX - 4.4 + (i % 2) * 0.15, 0.95, -5.6 + i * 0.5); h.scale.y = 0.85; root.add(h); }
   // street lamp: tall pole + warm orange head + a soft pool of light on the road and the car
@@ -165,11 +175,11 @@ export const buildCar = (M: Models): Car => {
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.6, 14), std("#2c2c32", { roughness: 0.5 })); pole.position.set(lampPos.x, 2.3, lampPos.z); root.add(pole);
   const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 10), std("#2c2c32")); arm.rotation.z = Math.PI / 2; arm.position.set(lampPos.x + 0.42, 4.6, lampPos.z); root.add(arm);
   const head = rbox(0.5, 0.14, 0.3, std("#2c2c32"), 0.05); head.position.set(lampPos.x + 0.8, 4.55, lampPos.z); root.add(head);
-  const bulb = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffb060").multiplyScalar(2.2) })); bulb.rotation.x = Math.PI / 2; bulb.position.set(lampPos.x + 0.8, 4.47, lampPos.z); root.add(bulb);
-  const sodium = new THREE.SpotLight("#ff9e48", 60, 14, 0.75, 0.6, 1.6); sodium.position.set(lampPos.x + 0.8, 4.45, lampPos.z); sodium.target.position.set(lampPos.x + 1.6, 0, lampPos.z + 1.5); sodium.castShadow = true; sodium.shadow.mapSize.set(2048, 2048); sodium.shadow.bias = -0.0005; root.add(sodium, sodium.target);
+  const bulb = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(day ? "#d8d4c8" : "#ffb060").multiplyScalar(day ? 1 : 2.2) })); bulb.rotation.x = Math.PI / 2; bulb.position.set(lampPos.x + 0.8, 4.47, lampPos.z); root.add(bulb);
+  const sodium = new THREE.SpotLight("#ff9e48", day ? 0 : 60, 14, 0.75, 0.6, 1.6); sodium.position.set(lampPos.x + 0.8, 4.45, lampPos.z); sodium.target.position.set(lampPos.x + 1.6, 0, lampPos.z + 1.5); sodium.castShadow = true; sodium.shadow.mapSize.set(2048, 2048); sodium.shadow.bias = -0.0005; root.add(sodium, sodium.target);
   // the sky + houses across the street, far behind
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: nightSky("ls2_sky_street") })); sky.position.set(CX + 2, 8, -18); root.add(sky);
-  const sky2 = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: nightSky("ls2_sky_street2") })); sky2.position.set(CX + 14, 8, 0); sky2.rotation.y = -Math.PI / 2; root.add(sky2);
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: day ? daySky("ls2_daysky1") : nightSky("ls2_sky_street") })); sky.position.set(CX + 2, 8, -18); root.add(sky);
+  const sky2 = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: day ? daySky("ls2_daysky2") : nightSky("ls2_sky_street2") })); sky2.position.set(CX + 14, 8, 0); sky2.rotation.y = -Math.PI / 2; root.add(sky2);
   // ---------------- the car: a modern dark-red hatchback, rounded, parked at the kerb facing +z ----------------
   const KC = 1.5, car = new THREE.Group(), carPos = V(CX - 0.45, 0, 0.4); car.position.copy(carPos); car.scale.setScalar(KC);   // a cartoon car: our cast has big heads
   const paint = std("#7d2430", { roughness: 0.55, metalness: 0.1 }), trim = std("#202024", { roughness: 0.6 });
@@ -216,10 +226,11 @@ export const buildCar = (M: Models): Car => {
   const cc = document.createElement("canvas"); cc.width = 256; cc.height = 96; const ctx = new THREE.CanvasTexture(cc); ctx.colorSpace = THREE.SRGBColorSpace;
   const draw = (txt: string) => { const g = cc.getContext("2d")!; g.fillStyle = "#0e1418"; g.fillRect(0, 0, 256, 96); g.fillStyle = "#7fe0d0"; g.font = "bold 64px DejaVu Sans Mono"; g.textAlign = "center"; g.fillText(txt, 128, 72); ctx.needsUpdate = true; };
   draw("02:59");
-  const clk = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.06), new THREE.MeshBasicMaterial({ map: ctx, toneMapped: false })); clk.position.set(0, 1.115, 0.62); clk.rotation.set(-2.02, 0, Math.PI);   // faces up and back, readable from the seats car.add(clk);
-  const dashGlow = new THREE.PointLight("#8fe8d8", 0.25, 1.2, 2); dashGlow.position.set(0, 1.2, 0.5); car.add(dashGlow);
+  const clk = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.06), new THREE.MeshBasicMaterial({ map: ctx, toneMapped: false })); clk.position.set(0, 1.2, 0.6); clk.rotation.x = -0.25;   // a little display standing on the dash, facing forward: readable through the windscreen
+  const clkBox = rbox(0.2, 0.09, 0.04, std("#16161a"), 0.012); clkBox.position.set(0, 1.2, 0.57); clkBox.rotation.x = -0.25; car.add(clkBox); car.add(clk);
+  const dashGlow = new THREE.PointLight("#8fe8d8", day ? 0 : 0.25, 1.2, 2); dashGlow.position.set(0, 1.2, 0.5); car.add(dashGlow);
   car.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh && me.material !== glass) { me.castShadow = true; me.receiveShadow = true; } });
   root.add(car);
-  const clockPos = carPos.clone().add(V(0, 1.115, 0.62).multiplyScalar(KC));
-  return { root, lampPos, carPos, seats: { driver: carPos.clone().add(V(wheelX + 0.03, 0, -0.25).multiplyScalar(KC)), passenger: carPos.clone().add(V(-0.45, 0, -0.25).multiplyScalar(KC)), seatY: 0.3 * KC, hip: hip * KC }, clock: { tex: ctx, draw, pos: clockPos } };
+  const clockPos = carPos.clone().add(V(0, 1.2, 0.6).multiplyScalar(KC));
+  return { car, root, lampPos, carPos, seats: { driver: carPos.clone().add(V(wheelX + 0.03, 0, -0.25).multiplyScalar(KC)), passenger: carPos.clone().add(V(-0.45, 0, -0.25).multiplyScalar(KC)), seatY: 0.3 * KC, hip: hip * KC }, clock: { tex: ctx, draw, pos: clockPos } };
 };

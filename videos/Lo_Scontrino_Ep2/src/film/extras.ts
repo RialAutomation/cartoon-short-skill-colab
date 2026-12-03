@@ -162,3 +162,51 @@ export const brushL = (p: Pen, g: Rig) => {
   poly(p, [[x - 9 * u, y - 30 * u], [x - 3 * u, y - 31 * u], [x - 7 * u, y - 42 * u]], "#c8322a", 1.6 * u);
   mitts(p, g);
 };
+
+// ---------------- Ep. 2 ----------------
+/** a slice of pizza held in a hand, tip up (crust at the hand) */
+export const sliceIn = (side: "l" | "r") => (p: Pen, g: Rig) => {
+  const H = side === "l" ? g.handL : g.handR; if (!H) return; const u = g.u, x = H[0], y = H[1];
+  poly(p, [[x - 13 * u, y - 2 * u], [x + 13 * u, y - 2 * u], [x + 2 * u, y - 44 * u]], "#e8b860", 2.4 * u);
+  poly(p, [[x - 10 * u, y - 6 * u], [x + 10 * u, y - 6 * u], [x + 2 * u, y - 38 * u]], "#d8452c", 1.2 * u);
+  for (const [dx, dy] of [[-3, -12], [4, -18], [0, -27]]) p.ell(x + dx * u, y + dy * u, 3.5 * u, 2.5 * u, "#f8ecc0", 0.8 * u);
+  p.stroke([[x - 14 * u, y], [x + 14 * u, y]], 6 * u, "#d89a48");
+  mitts(p, g);
+};
+/** an open book held up in both hands (reading out loud / quizzing) */
+export const bookOpen = (col = "#8a3a34") => (p: Pen, g: Rig) => {
+  const L = g.handL, R = g.handR; if (!L || !R) return; const u = g.u, y = (L[1] + R[1]) / 2 - 16 * u, x = (L[0] + R[0]) / 2, w = Math.max(30 * u, Math.abs(R[0] - L[0]) / 2 + 6 * u);
+  poly(p, [[x - w, y - 22 * u], [x + w, y - 22 * u], [x + w, y + 18 * u], [x - w, y + 18 * u]], col, 2.6 * u);
+  poly(p, [[x - w + 3 * u, y - 19 * u], [x - 1 * u, y - 16 * u], [x - 1 * u, y + 14 * u], [x - w + 3 * u, y + 15 * u]], "#f6f0e0", 1.4 * u);
+  poly(p, [[x + 1 * u, y - 16 * u], [x + w - 3 * u, y - 19 * u], [x + w - 3 * u, y + 15 * u], [x + 1 * u, y + 14 * u]], "#f6f0e0", 1.4 * u);
+  for (let k = 0; k < 4; k++) { p.stroke([[x - w + 8 * u, y - 10 * u + k * 7 * u], [x - 6 * u, y - 10 * u + k * 7 * u]], 1.2 * u, "#9a9aa0"); p.stroke([[x + 6 * u, y - 10 * u + k * 7 * u], [x + w - 8 * u, y - 10 * u + k * 7 * u]], 1.2 * u, "#9a9aa0"); }
+  mitts(p, g);
+};
+/** car keys dangling from the screen-right hand */
+export const keysR = (p: Pen, g: Rig) => {
+  const H = g.handR; if (!H) return; const u = g.u, x = H[0], y = H[1];
+  p.ell(x, y + 8 * u, 5 * u, 5 * u, null as unknown as string, 1.6 * u);
+  poly(p, [[x - 3 * u, y + 12 * u], [x + 3 * u, y + 12 * u], [x + 3 * u, y + 30 * u], [x - 3 * u, y + 30 * u]], "#c8ccd2", 1.4 * u);
+  poly(p, [[x - 7 * u, y + 10 * u], [x - 1 * u, y + 10 * u], [x - 1 * u, y + 22 * u], [x - 7 * u, y + 22 * u]], "#2a2a30", 1.2 * u);
+  mitts(p, g);
+};
+/** a pencil in the screen-right hand (writing / copying) */
+export const pencilR = (p: Pen, g: Rig) => {
+  const H = g.handR; if (!H) return; const u = g.u, x = H[0], y = H[1];
+  poly(p, [[x - 2.5 * u, y - 22 * u], [x + 2.5 * u, y - 22 * u], [x + 2.5 * u, y + 8 * u], [x, y + 13 * u], [x - 2.5 * u, y + 8 * u]], "#f0c030", 1.4 * u);
+  mitts(p, g);
+};
+/** a striped party hat on top of the hair (sits ON the head, tilted) */
+export const partyHat = (col = "#3e8fd8") => (p: Pen, g: Rig) => {
+  const u = g.u, x = g.tcx + 10 * u, y = g.crown + 6 * u;
+  poly(p, [[x - 16 * u, y], [x + 16 * u, y], [x + 4 * u, y - 44 * u]], col, 2.4 * u);
+  p.stroke([[x - 9 * u, y - 14 * u], [x + 10 * u, y - 12 * u]], 3 * u, "#f4f0e6"); p.stroke([[x - 4 * u, y - 28 * u], [x + 7 * u, y - 27 * u]], 3 * u, "#f4f0e6");
+  p.ell(x + 4 * u, y - 46 * u, 5 * u, 5 * u, "#f0c030", 1.4 * u);
+  mitts(p, g);
+};
+/** an exercise book slid along in the screen-left hand */
+export const notebookL = (p: Pen, g: Rig) => {
+  const H = g.handL; if (!H) return; const u = g.u, x = H[0], y = H[1];
+  poly(p, [[x - 4 * u, y - 18 * u], [x + 30 * u, y - 18 * u], [x + 30 * u, y + 6 * u], [x - 4 * u, y + 6 * u]], "#5a86b0", 2 * u);
+  mitts(p, g);
+};
