@@ -1,40 +1,294 @@
 {
-  "about": "Sound effects for Lo scontrino Ep.1. One file per id in audio/sfx/<id>.mp3|.wav|.ogg. 'search' = what to look for on Mixkit / Pixabay (English). kind hit = one-shot effect (peak -12 dBFS, user rule 2026-12-03); bed = background ambience (12 dB lower). t = start in seconds, max = longest it may play (s).",
-  "cues": [
-    {"id": "paper_slide",   "t": 0.0,   "max": 2.7, "kind": "hit", "search": "paper slide / paper rustle / envelope under door", "it": "fruscio di carta che scivola sotto la porta"},
-    {"id": "house_night",   "t": 0.0,   "max": 6.6, "kind": "bed", "search": "quiet room tone night / house ambience night", "it": "silenzio notturno di casa"},
-    {"id": "print_1",       "t": 5.2,   "max": 0.9, "kind": "hit", "search": "receipt printer / thermal printer short", "it": "stampante scontrino (Panini)"},
-    {"id": "whoosh_in",     "t": 6.1,   "max": 0.9, "kind": "hit", "search": "soft air whoosh (no tone, no musical note)", "it": "whoosh morbido verso il ricordo"},
-    {"id": "knife_spread",  "t": 6.4,   "max": 1.3, "kind": "hit", "search": "butter knife spreading on bread", "it": "coltello che spalma"},
-    {"id": "paper_bag",     "t": 8.1,   "max": 0.8, "kind": "hit", "search": "paper bag grab / paper bag crinkle", "it": "sacchetto di carta"},
-    {"id": "birds_day",     "t": 9.0,   "max": 3.9, "kind": "bed", "search": "birds chirping morning garden", "it": "uccellini fuori dalla porta"},
-    {"id": "jacket",        "t": 11.0,  "max": 0.9, "kind": "hit", "search": "cloth jacket rustle / fabric movement", "it": "giacca passata di mano"},
-    {"id": "sock_toss",     "t": 15.6,  "max": 0.7, "kind": "hit", "search": "soft cloth drop / small fabric thud", "it": "calzino nel cesto"},
-    {"id": "print_2",       "t": 16.3,  "max": 0.9, "kind": "hit", "search": "receipt printer / thermal printer short", "it": "stampante scontrino (Firme)"},
-    {"id": "book_slide",    "t": 17.3,  "max": 0.8, "kind": "hit", "search": "book slide on wooden table", "it": "diario che scivola sul tavolo"},
-    {"id": "newspaper",     "t": 19.3,  "max": 0.9, "kind": "hit", "search": "newspaper page turn", "it": "pagina di giornale"},
-    {"id": "book_close",    "t": 19.8,  "max": 0.6, "kind": "hit", "search": "book close", "it": "diario che si chiude"},
-    {"id": "whoosh_out",    "t": 20.5,  "max": 0.9, "kind": "hit", "search": "soft air whoosh (no tone, no musical note)", "it": "whoosh verso lo scontrino"},
-    {"id": "clock_night",   "t": 22.6,  "max": 3.3, "kind": "bed", "search": "clock ticking quiet", "it": "orologio di notte"},
-    {"id": "cloth_water",   "t": 23.0,  "max": 1.0, "kind": "hit", "search": "wet cloth squeeze / water drip", "it": "panno bagnato"},
-    {"id": "crowd_hall",    "t": 25.6,  "max": 3.0, "kind": "bed", "search": "school hall audience murmur", "it": "brusio del pubblico"},
-    {"id": "applause",      "t": 28.7,  "max": 2.9, "kind": "hit", "search": "small audience applause, one person clapping hard", "it": "applausi (Mamma forte)"},
-    {"id": "fridge_night",  "t": 31.4,  "max": 5.4, "kind": "bed", "search": "kitchen fridge hum night", "it": "frigo di notte"},
-    {"id": "spoon_cup",     "t": 32.4,  "max": 1.0, "kind": "hit", "search": "spoon stirring tea cup", "it": "cucchiaino nella tazza"},
-    {"id": "door_slam",     "t": 38.05, "max": 1.5, "kind": "hit", "search": "door slam hard", "it": "PORTA SBATTUTA"},
-    {"id": "knock_soft",    "t": 38.95, "max": 0.8, "kind": "hit", "search": "soft knocking on wooden door, three knocks", "it": "tre colpi leggeri"},
-    {"id": "door_creak",    "t": 39.35, "max": 1.0, "kind": "hit", "search": "door open slowly short creak", "it": "porta che si apre piano"},
-    {"id": "msg_sent",      "t": 41.8,  "max": 0.8, "kind": "hit", "search": "message sent notification / whoosh message", "it": "messaggio inviato"},
-    {"id": "phone_pick",    "t": 44.3,  "max": 0.6, "kind": "hit", "search": "phone pick up from table", "it": "telefono preso dal tavolo"},
-    {"id": "print_3",       "t": 48.6,  "max": 0.9, "kind": "hit", "search": "receipt printer / thermal printer short", "it": "stampante (Pagato con)"},
-    {"id": "sleep_breath",  "t": 49.0,  "max": 1.5, "kind": "bed", "search": "slow sleeping breath", "it": "respiro di chi dorme"},
-    {"id": "brush_jar",     "t": 51.8,  "max": 0.8, "kind": "hit", "search": "paint brush in glass jar", "it": "pennello nel barattolo"},
-    {"id": "marker",        "t": 54.25, "max": 1.1, "kind": "hit", "search": "marker pen writing on paper", "it": "pennarello che scrive"},
-    {"id": "print_total",   "t": 57.15, "max": 1.0, "kind": "hit", "search": "receipt printer / thermal printer short", "it": "stampa TOTALE 0,00"},
-    {"id": "print_long",    "t": 59.7,  "max": 1.6, "kind": "hit", "search": "receipt printer printing (longer)", "it": "stampa ARTICOLO NON PAGATO"},
-    {"id": "jacket_hook",   "t": 61.9,  "max": 0.9, "kind": "hit", "search": "coat taken off hook / jacket rustle", "it": "giacca presa dall'attaccapanni"},
-    {"id": "phone_vibrate", "t": 62.45, "max": 1.6, "kind": "hit", "search": "phone vibrating on wooden table", "it": "telefono che vibra"},
-    {"id": "counter_click", "t": 64.4,  "max": 0.5, "kind": "hit", "search": "mechanical counter click / soft tick", "it": "clic del contatore 6.213"}
+ "about": "Sound effects for Lo scontrino Ep.1. One file per id in audio/sfx/<id>.mp3|.wav|.ogg. 'search' = what to look for on Mixkit / Pixabay (English). kind hit = one-shot effect (peak -12 dBFS, user rule 2026-12-03); bed = background ambience (12 dB lower). t = start in seconds, max = longest it may play (s).",
+ "cues": [
+  {
+   "id": "paper_slide",
+   "t": 0.0,
+   "max": 2.7,
+   "kind": "hit",
+   "search": "paper slide / paper rustle / envelope under door",
+   "it": "fruscio di carta che scivola sotto la porta"
+  },
+  {
+   "id": "house_night",
+   "t": 0.0,
+   "max": 6.6,
+   "kind": "bed",
+   "search": "quiet room tone night / house ambience night",
+   "it": "silenzio notturno di casa"
+  },
+  {
+   "id": "print_1",
+   "t": 5.2,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "receipt printer / thermal printer short",
+   "it": "stampante scontrino (Panini)"
+  },
+  {
+   "id": "whoosh_in",
+   "t": 6.1,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "soft air whoosh (no tone, no musical note)",
+   "it": "whoosh morbido verso il ricordo"
+  },
+  {
+   "id": "knife_spread",
+   "t": 6.4,
+   "max": 1.3,
+   "kind": "hit",
+   "search": "butter knife spreading on bread",
+   "it": "coltello che spalma"
+  },
+  {
+   "id": "paper_bag",
+   "t": 8.1,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "paper bag grab / paper bag crinkle",
+   "it": "sacchetto di carta"
+  },
+  {
+   "id": "birds_day",
+   "t": 9.0,
+   "max": 3.9,
+   "kind": "bed",
+   "search": "birds chirping morning garden",
+   "it": "uccellini fuori dalla porta"
+  },
+  {
+   "id": "jacket",
+   "t": 11.0,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "cloth jacket rustle / fabric movement",
+   "it": "giacca passata di mano"
+  },
+  {
+   "id": "sock_toss",
+   "t": 15.6,
+   "max": 0.7,
+   "kind": "hit",
+   "search": "soft cloth drop / small fabric thud",
+   "it": "calzino nel cesto"
+  },
+  {
+   "id": "print_2",
+   "t": 16.3,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "receipt printer / thermal printer short",
+   "it": "stampante scontrino (Firme)"
+  },
+  {
+   "id": "book_slide",
+   "t": 17.3,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "book slide on wooden table",
+   "it": "diario che scivola sul tavolo"
+  },
+  {
+   "id": "newspaper",
+   "t": 19.3,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "newspaper page turn",
+   "it": "pagina di giornale"
+  },
+  {
+   "id": "book_close",
+   "t": 19.8,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "book close",
+   "it": "diario che si chiude"
+  },
+  {
+   "id": "whoosh_out",
+   "t": 20.5,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "soft air whoosh (no tone, no musical note)",
+   "it": "whoosh verso lo scontrino"
+  },
+  {
+   "id": "clock_night",
+   "t": 22.6,
+   "max": 3.3,
+   "kind": "bed",
+   "search": "clock ticking quiet",
+   "it": "orologio di notte"
+  },
+  {
+   "id": "cloth_water",
+   "t": 23.0,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "wet cloth squeeze / water drip",
+   "it": "panno bagnato"
+  },
+  {
+   "id": "crowd_hall",
+   "t": 25.6,
+   "max": 3.0,
+   "kind": "bed",
+   "search": "school hall audience murmur",
+   "it": "brusio del pubblico"
+  },
+  {
+   "id": "applause",
+   "t": 28.7,
+   "max": 2.9,
+   "kind": "hit",
+   "search": "small audience applause, one person clapping hard",
+   "it": "applausi (Mamma forte)"
+  },
+  {
+   "id": "fridge_night",
+   "t": 31.4,
+   "max": 5.4,
+   "kind": "bed",
+   "search": "kitchen fridge hum night",
+   "it": "frigo di notte"
+  },
+  {
+   "id": "spoon_cup",
+   "t": 32.4,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "spoon stirring tea cup",
+   "it": "cucchiaino nella tazza"
+  },
+  {
+   "id": "door_slam",
+   "t": 38.05,
+   "max": 1.5,
+   "kind": "hit",
+   "search": "door slam hard",
+   "it": "PORTA SBATTUTA"
+  },
+  {
+   "id": "knock_soft",
+   "t": 38.95,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "soft knocking on wooden door, three knocks",
+   "it": "tre colpi leggeri"
+  },
+  {
+   "id": "door_creak",
+   "t": 39.35,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "door open slowly short creak",
+   "it": "porta che si apre piano"
+  },
+  {
+   "id": "msg_sent",
+   "t": 41.8,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "message sent notification / whoosh message",
+   "it": "messaggio inviato"
+  },
+  {
+   "id": "phone_pick",
+   "t": 44.3,
+   "max": 0.6,
+   "kind": "hit",
+   "search": "phone pick up from table",
+   "it": "telefono preso dal tavolo"
+  },
+  {
+   "id": "print_3",
+   "t": 48.6,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "receipt printer / thermal printer short",
+   "it": "stampante (Pagato con)"
+  },
+  {
+   "id": "sleep_breath",
+   "t": 49.0,
+   "max": 1.5,
+   "kind": "bed",
+   "search": "slow sleeping breath",
+   "it": "respiro di chi dorme"
+  },
+  {
+   "id": "brush_jar",
+   "t": 51.8,
+   "max": 0.8,
+   "kind": "hit",
+   "search": "paint brush in glass jar",
+   "it": "pennello nel barattolo"
+  },
+  {
+   "id": "marker",
+   "t": 54.25,
+   "max": 1.1,
+   "kind": "hit",
+   "search": "marker pen writing on paper",
+   "it": "pennarello che scrive"
+  },
+  {
+   "id": "print_total",
+   "t": 57.15,
+   "max": 1.0,
+   "kind": "hit",
+   "search": "receipt printer / thermal printer short",
+   "it": "stampa TOTALE 0,00"
+  },
+  {
+   "id": "print_long",
+   "t": 59.7,
+   "max": 1.6,
+   "kind": "hit",
+   "search": "receipt printer printing (longer)",
+   "it": "stampa ARTICOLO NON PAGATO"
+  },
+  {
+   "id": "jacket_hook",
+   "t": 61.9,
+   "max": 0.9,
+   "kind": "hit",
+   "search": "coat taken off hook / jacket rustle",
+   "it": "giacca presa dall'attaccapanni"
+  },
+  {
+   "id": "phone_vibrate",
+   "t": 62.45,
+   "max": 1.6,
+   "kind": "hit",
+   "search": "phone vibrating on wooden table",
+   "it": "telefono che vibra"
+  },
+  {
+   "id": "counter_click",
+   "t": 64.4,
+   "max": 0.5,
+   "kind": "hit",
+   "search": "mechanical counter click / soft tick",
+   "it": "clic del contatore 6.213"
+  }
+ ],
+ "music": {
+  "file": "audio/music/music.(mp3|wav)",
+  "search": "Mixkit 'Piano Reflections' (music id 22)",
+  "level": "about 18 dB under the voice, a little lower while the voice speaks",
+  "start": 20.3,
+  "on": [
+   [
+    20.3,
+    58.0
+   ],
+   [
+    62.9,
+    66.25
+   ]
   ],
-  "music": {"file": "audio/music/music.(mp3|wav)", "search": "soft emotional piano, slow, no vocals, warm, nostalgic (at least 70 s, or loopable)", "level": "about 18 dB under the voice, a little lower while the voice speaks"}
+  "note": "script: no music in the comic part (0-21 s), enters at 'Poi la carta cambia'; music stops for the twist ('Tranne una cosa'), back softly after Mamma's call"
+ }
 }

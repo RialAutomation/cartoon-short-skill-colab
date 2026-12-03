@@ -135,6 +135,10 @@ for c in cues:
 music = MUSIC or next((p for p in (find("audio/music", "music"),) if p), None)
 if music and os.path.exists(music):
     m = load(music)
+    # script: no music in the comic part, it enters at "Poi la carta cambia"; total silence before the twist
+    mj = json.load(open("audio/sfx_cues.json")).get("music", {})
+    start = float(mj.get("start", 0))
+    m = np.concatenate([np.zeros((int(start * SR), 2), np.float32), m])
     if len(m) < N:
         log(f"  music is {len(m) / SR:.1f} s, looping it with a 2 s crossfade")
         xf = 2 * SR
@@ -154,6 +158,13 @@ if music and os.path.exists(music):
     gain = np.interp(np.arange(N), np.arange(len(sm)) * win + win / 2, sm)
     m *= gain[:, None]
     m = fade(m, 1.5, 2.5)
+    gate = np.zeros(N, np.float32)
+    for a, b in mj.get("on", [[0, N / SR]]):
+        fa, fb = int(a * SR), min(int(b * SR), N)
+        gate[fa:fb] = 1
+    k = int(1.2 * SR)  # 1.2 s fades in and out of each stretch
+    gate = np.convolve(gate, np.ones(k) / k, mode="same").astype(np.float32)
+    m *= gate[:, None]
     mix += m
     log(f"music: {music}, {MUSIC_UNDER:.0f} dB under the voice, ducked {DUCK_DB:.0f} dB while speaking")
 else:
