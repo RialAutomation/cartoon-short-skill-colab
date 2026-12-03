@@ -6,3 +6,9 @@
   voice.wav built = 72.53 s: as recorded up to "Totale da pagare: zero.", then the Ep. 1 signature pause (1.46 s) +
   "Tranne una cosa." (0.80 s), 2.6 s for the phone, the friend's voice message (phone sound), 0.8 s, last line, 0.45 s tail.
   Sent for approval: qc/sent/1824_voce_ep2_con_pause.wav
+- 2026-12-03 18:51: voice approved ("ok voce"). Project set up from Ep. 1 (src/film/Film.tsx, receipt2.ts, sets3.ts).
+  New places built for the LOOK TEST: your room today with the open wardrobe (opening: the receipt pours out of the old
+  jacket's pocket), the receipt header (MIGLIORE AMICO / CASSA 2), his car under your house at night (orange street lamp,
+  lit windows; a cartoon car scaled 1.5x so the big heads fit the windscreen), the chat with "Fra" (0:07 voice message).
+  Sent: qc/sent/1851_look_*.jpg. Waiting for approval before building every shot.
+  Kenney car kit rejected (toy/boxy cars, against the rules) -> car built by hand.
