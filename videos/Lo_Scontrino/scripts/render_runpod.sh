@@ -65,10 +65,6 @@ ffmpeg -hide_banner -i "$F" -vf "signalstats,metadata=print:key=lavfi.signalstat
 awk -F= '/YAVG/{v=$2; if (n && (v-p>40 || p-v>40)) printf "   frame %d: %.0f -> %.0f\n", n, p, v; p=v; n++}' out/yavg.txt
 echo "DONE: $F"
 
-echo "== 7 effects (-12 dB) + soft piano"
-bash scripts/add_sounds.sh || echo "   (sounds step failed: run  bash videos/Lo_Scontrino/scripts/add_sounds.sh  again)"
-
-echo "== 8 word-by-word subtitles"
-bash scripts/add_subs.sh || echo "   (subtitles step failed: run  bash videos/Lo_Scontrino/scripts/add_subs.sh  again)"
-echo
-echo "VIDEO DA PUBBLICARE: $(pwd)/out/Lo_Scontrino_FINALE_sottotitoli.mp4"
+echo "== 7 final sound (voice + effects + piano, already made: audio/final_mix.m4a) + subtitles (subs/subs.ass)"
+# no downloads any more: the pod could not reach the sound sites and the subtitle aligner hung (2026-12-03)
+bash scripts/finish.sh out/Lo_Scontrino_video.mp4 || echo "   (last step failed: run  bash videos/Lo_Scontrino/scripts/finish.sh  again)"

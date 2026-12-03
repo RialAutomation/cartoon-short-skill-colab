@@ -253,3 +253,8 @@ DON'T
 - (2026-12-03) When decoding downloaded audio with ffmpeg, always add `-map 0:a:0 -vn`. Mixkit and Pixabay mp3s carry
   cover art, and without it ffmpeg reads the picture: every effect came out empty and the final had no sounds or music.
   After a mix, check there is sound in a voice pause (RMS well above silence) before calling it done.
+- (2026-12-03) Every pod run costs the user money. Do the downloads, mixing and subtitle timing in the session, NOT on
+  the pod: Mixkit/Commons failed from the pod and the aligner hung there. Commit the finished sound and subtitle files,
+  so the pod only runs ffmpeg. Never give a pod command that expects a file the pod may not have: a new pod is
+  empty, so the rendered video is not there. Say first where the file must be, or tell the user to skip the pod when
+  their own editor (Premiere) can do the step.

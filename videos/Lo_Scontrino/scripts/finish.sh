@@ -14,4 +14,8 @@ echo "== metto suoni, musica e sottotitoli su: $IN"
 ffmpeg -y -loglevel error -stats -i "$IN" -i audio/final_mix.m4a -map 0:v:0 -map 1:a:0 \
   -vf "ass=subs/subs.ass:fontsdir=fonts" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p \
   -c:a copy -shortest -movflags +faststart out/Lo_Scontrino_FINALE.mp4 || { echo "ERRORE: video non creato"; exit 1; }
-echo "FATTO -> $(pwd)/out/Lo_Scontrino_FINALE.mp4   (scaricalo da qui)"
+# same thing without subtitles (for captions made in Premiere): picture copied as is, a few seconds
+ffmpeg -y -loglevel error -i "$IN" -i audio/final_mix.m4a -map 0:v:0 -map 1:a:0 -c copy -shortest -movflags +faststart \
+  out/Lo_Scontrino_FINALE_senza_sottotitoli.mp4
+echo "FATTO -> $(pwd)/out/Lo_Scontrino_FINALE.mp4   (con sottotitoli)"
+echo "         $(pwd)/out/Lo_Scontrino_FINALE_senza_sottotitoli.mp4   (solo suoni e musica, per Premiere)"

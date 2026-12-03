@@ -327,5 +327,8 @@ The user should never have to point these out again. Any one of them = fix befor
   about -20 LUFS, gentle 2:1 compressor, limiter, true peak <= -2 dBTP measured on the WAV before muxing.
 - (Lo scontrino final 2026-12-03) A FINAL WITH NO SOUND EFFECTS: the sound-download step failed quietly and only the voice
   video came out. The final step must print how many sounds were found and stop with a clear error if the mix failed.
+- (Lo scontrino 2026-12-03) A POD COMMAND THAT NEEDS A FILE THE NEW POD DOES NOT HAVE: the user pasted the finishing
+  command on a fresh pod, and it failed because the rendered video was not on it. That was money spent for nothing. Before giving a pod command,
+  say which files it needs and where they come from.
 - BEFORE PUSHING STILLS: go through this whole NEVER SEND AGAIN list still by still and write in QC_NOTES.md, per still,
   "hands / body / facing / props / text / framing: OK" or what you fixed. A still that fails any line is not sent.
